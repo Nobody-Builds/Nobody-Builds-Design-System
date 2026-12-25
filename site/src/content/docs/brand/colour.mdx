@@ -8,8 +8,8 @@ import Pairings from '../../../components/Pairings.astro';
 
 ## Seven colours. One clear system.
 
-Exact sRGB values, built from the builder: the zzz blue and the hard hat yellow lead, the bricks add
-warmth, and a cool blue-white Paper is the canvas. Three core colours, three accents and a daylight canvas.
+Exact sRGB values from the builder. The hoodie blue and hard hat yellow lead, the bricks add warmth,
+and Paper is the cool daylight canvas. Three core colours, three accents and a daylight canvas.
 These come straight from
 [`tokens/tokens.json`](https://github.com/Nobody-Builds/Nobody-Builds-Design/blob/main/tokens/tokens.json).
 
@@ -21,23 +21,23 @@ Most of any layout is Paper and Night Shift. Blueprint carries actions, Sky open
 Hat is the one moment of energy, and Butter and Brick stay small.
 
 <div class="nb-balance not-content" role="img" aria-label="Colour balance: mostly paper, then blueprint, then night shift and sky, with smaller amounts of hard hat, butter and brick">
-  <span style="flex:40;background:#F5F7FB"></span>
-  <span style="flex:18;background:#2457A6"></span>
-  <span style="flex:14;background:#172033"></span>
-  <span style="flex:14;background:#CFE0F7"></span>
-  <span style="flex:6;background:#FDC521"></span>
-  <span style="flex:4;background:#FFE8A3"></span>
-  <span style="flex:4;background:#EA724A"></span>
+  <span style="flex:40;background:var(--nb-paper)"></span>
+  <span style="flex:18;background:var(--nb-blueprint)"></span>
+  <span style="flex:14;background:var(--nb-night-shift)"></span>
+  <span style="flex:14;background:var(--nb-sky)"></span>
+  <span style="flex:6;background:var(--nb-hard-hat)"></span>
+  <span style="flex:4;background:var(--nb-butter)"></span>
+  <span style="flex:4;background:var(--nb-brick)"></span>
 </div>
 
-- **Blueprint** is the primary brand colour and the action colour: the builder's zzz, taken deeper so
-  Paper text passes on it.
+- **Blueprint** is the primary brand colour and the action colour: the blue of the builder's hoodie.
+  In dark mode, the action fill uses the brighter blue of the two Zs with Night Shift text.
 - **Hard Hat** is energy and emphasis: the yellow of the builder's hat, one bold moment per layout.
-- **Sky** can fill whole sections, like the home page hero, and carries supporting information.
-- **Butter** is a small highlight. **Brick** is a warm accent and the warning colour. Both take Night Shift
-  text.
-- **Paper** is a cool blue-white, not cream, so the whole palette reads like daylight.
-- **Night Shift** is a deep navy rather than black, so the dark side of the palette stays blue.
+- **Sky** tints the blue Zs with Paper for whole sections, like the hero, and supporting information.
+- **Butter** takes the builder's warm skin tone for small highlights. **Brick** takes the wall's orange
+  for warnings. Both take Night Shift text.
+- **Paper** is the cool blue-white daylight canvas.
+- **Night Shift** is the deep navy of the app tile and the dark theme's canvas.
 
 ## Readable by design
 
@@ -46,7 +46,7 @@ Use only tested text pairings, and add a word or an icon to every status.
 <Pairings />
 
 - Normal text needs **≥ 4.5:1**; large text needs **≥ 3:1**. Large means 24 px regular or 18.7 px bold.
-- **Avoid yellow or Brick text on Paper.** Hard Hat only reaches 1.49:1 and Brick 2.80:1. Use Blueprint
+- **Avoid yellow or Brick text on Paper.** Hard Hat only reaches 1.42:1 and Brick 2.36:1. Use Blueprint
   for coloured text.
 - Ratios follow WCAG 2.2 *Contrast (Minimum)* and *Use of Color*. `scripts/build-tokens.py` checks every
   pair and refuses to write the tokens if one fails.

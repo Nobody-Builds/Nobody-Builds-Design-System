@@ -13,12 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 BRAND = {
-    "night-shift": "#172033",
-    "blueprint": "#2457A6",
-    "hard-hat": "#FDC521",
-    "sky": "#CFE0F7",
-    "butter": "#FFE8A3",
-    "brick": "#EA724A",
+    "night-shift": "#0D172E",
+    "blueprint": "#2A62AB",
+    "hard-hat": "#FECB38",
+    "sky": "#D0E1F7",
+    "butter": "#FDDCB7",
+    "brick": "#FB804C",
     "paper": "#F5F7FB",
 }
 FONTS = {
@@ -33,35 +33,39 @@ def family(name, fill, hover, active, on, soft, ink=None):
     return t | ({f"{name}-ink": ink} if ink else {})
 
 
+NIGHT_SHIFT, BLUEPRINT, HARD_HAT, SKY, BRICK, PAPER = (
+    BRAND[name] for name in ("night-shift", "blueprint", "hard-hat", "sky", "brick", "paper")
+)
+
 LIGHT = {
-    "bg": "#F5F7FB", "surface": "#ECF0F7", "panel": "#FFFFFF", "hover": "#E4E9F2", "line": "#D3DAE6",
-    "outline": "#7D8699", "ink": "#172033", "muted": "#4F5A70", "focus": "#2457A6",
-    **family("accent", "#2457A6", "#1F4C92", "#1A417E", "#F5F7FB", "#E3ECF8", "#2457A6"),
-    **family("brand", "#2457A6", "#1F4C92", "#1A417E", "#F5F7FB", "#E3ECF8", "#2457A6"),
-    "brand-boundary": "#2457A6",
-    **family("emphasis", "#FDC521", "#FDCD45", "#FED66A", "#172033", "#FFF6D6"),
-    **family("success", "#A6D98F", "#95CA7E", "#84BA6E", "#172033", "#F1F9EC", "#3B6B2B"),
-    **family("warn", "#EA724A", "#EC8261", "#EF9377", "#172033", "#FCEBE4", "#A3412A"),
-    **family("info", "#CFE0F7", "#BDD3F1", "#ABC6EB", "#172033", "#EEF4FC", "#2457A6"),
-    "danger": "#B91C1C", "danger-hover": "#991B1B", "danger-active": "#851E1D", "on-danger": "#F5F7FB",
+    "bg": PAPER, "surface": "#ECF0F7", "panel": "#FFFFFF", "hover": "#E4E9F2", "line": "#D3DAE6",
+    "outline": "#7D8699", "ink": NIGHT_SHIFT, "muted": "#4F5A70", "focus": BLUEPRINT,
+    **family("accent", BLUEPRINT, "#245698", "#1E4985", PAPER, "#E3ECF8", BLUEPRINT),
+    **family("brand", BLUEPRINT, "#245698", "#1E4985", PAPER, "#E3ECF8", BLUEPRINT),
+    "brand-boundary": BLUEPRINT,
+    **family("emphasis", HARD_HAT, "#FED356", "#FEDB74", NIGHT_SHIFT, "#FFF6D6"),
+    **family("success", "#A6D98F", "#95CA7E", "#84BA6E", NIGHT_SHIFT, "#F1F9EC", "#3B6B2B"),
+    **family("warn", BRICK, "#FC9064", "#FDA07D", NIGHT_SHIFT, "#FCEBE4", "#A3412A"),
+    **family("info", SKY, "#BDD3F1", "#ABC6EB", NIGHT_SHIFT, "#EEF4FC", BLUEPRINT),
+    "danger": "#B91C1C", "danger-hover": "#991B1B", "danger-active": "#851E1D", "on-danger": PAPER,
     "danger-line": "#FCA5A5",
-    "sidebar": "#CFE0F7", "sidebar-hover": "#E0EBFA", "sidebar-active": "#2457A6",
-    "shadow-color": "#172033",
+    "sidebar": SKY, "sidebar-hover": "#E0EBFA", "sidebar-active": BLUEPRINT,
+    "shadow-color": NIGHT_SHIFT,
 }
 DARK = {
-    "bg": "#172033", "surface": "#1D2840", "panel": "#22304B", "hover": "#2A3957", "line": "#3E4D6B",
-    "outline": "#8592AD", "ink": "#F5F7FB", "muted": "#C3C8D2", "focus": "#FDC521",
-    **family("accent", "#7FA8E8", "#92B5EC", "#A5C2EF", "#172033", "#263A5C", "#A9C8F0"),
-    **family("brand", "#7FA8E8", "#92B5EC", "#A5C2EF", "#172033", "#263A5C", "#A9C8F0"),
+    "bg": NIGHT_SHIFT, "surface": "#15213A", "panel": "#1A2945", "hover": "#223453", "line": "#374968",
+    "outline": "#8592AD", "ink": PAPER, "muted": "#C3C8D2", "focus": HARD_HAT,
+    **family("accent", "#3B8BE5", "#5C9DEC", "#7DAFF1", NIGHT_SHIFT, "#203555", "#A9C8F0"),
+    **family("brand", "#3B8BE5", "#5C9DEC", "#7DAFF1", NIGHT_SHIFT, "#203555", "#A9C8F0"),
     "brand-boundary": "#A9C8F0",
-    **family("emphasis", "#FDC521", "#FDCD45", "#FED66A", "#172033", "#3A3424"),
-    **family("success", "#A6D98F", "#95CA7E", "#84BA6E", "#172033", "#26382F", "#A6D98F"),
-    **family("warn", "#EA724A", "#EC8261", "#EF9377", "#172033", "#3B2C2B", "#F2A88E"),
-    **family("info", "#CFE0F7", "#BDD3F1", "#ABC6EB", "#172033", "#24344F", "#CFE0F7"),
-    "danger": "#FCA5A5", "danger-hover": "#FDB9B6", "danger-active": "#FDC9C3", "on-danger": "#172033",
+    **family("emphasis", HARD_HAT, "#FED356", "#FEDB74", NIGHT_SHIFT, "#3A3424"),
+    **family("success", "#A6D98F", "#95CA7E", "#84BA6E", NIGHT_SHIFT, "#26382F", "#A6D98F"),
+    **family("warn", BRICK, "#FC9064", "#FDA07D", NIGHT_SHIFT, "#3B2C2B", "#F2A88E"),
+    **family("info", SKY, "#BDD3F1", "#ABC6EB", NIGHT_SHIFT, "#24344F", SKY),
+    "danger": "#FCA5A5", "danger-hover": "#FDB9B6", "danger-active": "#FDC9C3", "on-danger": NIGHT_SHIFT,
     "danger-line": "#7C6261",
-    "sidebar": "#121A2B", "sidebar-hover": "#2A3957", "sidebar-active": "#7FA8E8",
-    "shadow-color": "#172033",
+    "sidebar": "#091022", "sidebar-hover": "#223453", "sidebar-active": "#3B8BE5",
+    "shadow-color": NIGHT_SHIFT,
 }
 
 

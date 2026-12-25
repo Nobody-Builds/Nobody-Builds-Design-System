@@ -7,6 +7,7 @@ brand/guidelines/png/01.png … 17.png
 brand/nobody-builds-brand-guidelines-v1.pdf
 """
 import io
+import json
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -16,9 +17,12 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "brand" / "guidelines" / "png"
 W, H, M = 1440, 1000, 64
 
-NIGHT, BLUEPRINT, HARD_HAT = "#172033", "#2457A6", "#FDC521"
-SKY, BUTTER, BRICK, PAPER = "#CFE0F7", "#FFE8A3", "#EA724A", "#F5F7FB"
-GREEN, MUTED, LINE, WHITE = "#A6D98F", "#4F5A70", "#D3DAE6", "#FFFFFF"
+tokens = json.loads((ROOT / "tokens/tokens.json").read_text())
+NIGHT, BLUEPRINT, HARD_HAT, SKY, BUTTER, BRICK, PAPER = (
+    tokens["brand"][name] for name in ("night-shift", "blueprint", "hard-hat", "sky", "butter", "brick", "paper")
+)
+LIGHT, DARK = tokens["light"], tokens["dark"]
+GREEN, MUTED, LINE, WHITE = (LIGHT[name] for name in ("success", "muted", "line", "panel"))
 SEVEN = [("Night Shift", NIGHT, "Text · structure · depth"), ("Blueprint", BLUEPRINT, "Primary brand · actions"),
          ("Hard Hat", HARD_HAT, "Energy · one bold moment"), ("Sky", SKY, "Fresh fields · information"),
          ("Butter", BUTTER, "Small highlights · ink text"), ("Brick", BRICK, "Warm accent · warnings"),
@@ -74,6 +78,7 @@ def ratio(a, b):
 
 builder = load("mascot/builder.png")
 builder_dark = load("mascot/dark/builder.png")
+symbol_dark = load("logo/symbol-dark.png")
 symbol = load("logo/symbol.png")
 stacked, stacked_rev = load("logo/lockup-stacked.png"), load("logo/lockup-stacked-reversed.png")
 horizontal, horizontal_rev = load("logo/lockup-horizontal.png"), load("logo/lockup-horizontal-reversed.png")
@@ -154,7 +159,7 @@ p.text((900, 596), "Honest. Hands-on.\nFriendly. Unbothered.", reg(22), NIGHT)
 pages.append(p.save())
 
 # 03 · Brand
-p = Page(3, "Brand", "Asleep on the job.", "The symbol is the builder: hard hat on, head down, zzz up.")
+p = Page(3, "Brand", "Asleep on the job.", "The symbol is the builder: hard hat on, head down, two blue Zs up.")
 p.centre(fit(builder, h=560), (M, 240, 760, 900))
 for i, (head, body) in enumerate([("Honest", "We laugh at ourselves first."), ("Hands-on", "Real bricks, real work."),
                                   ("Friendly", "Round shapes, warm colours.")]):
@@ -177,9 +182,9 @@ pages.append(p.save())
 
 # 05 · Logo
 p = Page(5, "Logo", "Room to breathe.", "Keep the lockup together. Measure the visible artwork.")
-art = fit(stacked, h=280)
+art = fit(stacked.crop(stacked.getbbox()), h=240)
 x, y = 140, 390
-pad = 280 // 4
+pad = art.height // 4
 for x0, y0, x1, y1 in [(x - pad, y - pad, x + art.width + pad, y + art.height + pad)]:
     for i in range(x0, x1, 18):
         p.d.line([i, y0, min(i + 9, x1), y0], fill=rgb(BLUEPRINT), width=2)
@@ -198,29 +203,30 @@ pages.append(p.save())
 
 # 06 · Logo
 p = Page(6, "Logo", "Keep it legible.", "Recommended starting sizes. Always check the final output.")
-p.put(fit(symbol, h=48), M, 330)
+p.put(fit(symbol.crop(symbol.getbbox()), h=48), M, 330)
 p.text((M, 440), "48 px", semi(30), NIGHT)
 p.text((M, 470), "Builder height", reg(17), MUTED)
-p.put(fit(horizontal, w=180), 330, 350)
+p.put(fit(stacked.crop(stacked.getbbox()), w=180), 330, 350)
 p.text((330, 440), "180 px", semi(30), NIGHT)
 p.text((330, 470), "Primary lockup width", reg(17), MUTED)
 p.label((M, 600), "In print")
 p.text((M, 640), "12 mm builder  /  40 mm lockup", semi(26), NIGHT)
 p.text((M, 674), "Proof at actual size before production.", reg(17), MUTED)
-p.text((M, 760), "Largest: 280 px builder height on screen, the artwork's native size.", reg(17), MUTED)
+p.text((M, 760), "Use SVG for larger artwork, or export a PNG at the final size.", reg(17), MUTED)
 p.card((900, 250, 1300, 650), WHITE, 28, LINE)
 p.centre(fit(app_icon, h=320), (900, 250, 1300, 650))
 p.text((900, 700), "App icon", semi(26), NIGHT)
-p.text((900, 734), "Builder ≈ 62% of the tile height.\nUse a Paper field.", reg(17), MUTED)
-p.text((900, 830), "Below 48 px, use the tuned favicons in icons/.", reg(15), MUTED)
+p.text((900, 734), "Rounded Night Shift tile for launchers.\nUse the square master for full-bleed icons.",
+       reg(17), MUTED)
+p.text((900, 830), "From 16 to 64 px, use the tuned small icon.", reg(15), MUTED)
 pages.append(p.save())
 
 # 07 · Logo
 p = Page(7, "Logo", "Choose the right background.", "Keep the builder, its outline and the wordmark's proportions intact.")
-tiles = [((M, 230, 708, 530), PAPER, stacked, "01  Full colour / Paper", MUTED, LINE),
+tiles = [((M, 230, 708, 530), PAPER, symbol, "01  Light symbol / Paper", MUTED, LINE),
          ((732, 230, 1376, 530), WHITE, stacked, "02  Full colour / White", MUTED, LINE),
-         ((M, 554, 708, 854), NIGHT, stacked_rev, "03  Reversed / Night Shift", "#C3C8D2", None),
-         ((732, 554, 1376, 854), BLUEPRINT, stacked_rev, "04  Reversed / Blueprint", "#E3ECF8", None)]
+         ((M, 554, 708, 854), NIGHT, symbol_dark, "03  Dark symbol / Night Shift", DARK["muted"], None),
+         ((732, 554, 1376, 854), DARK["panel"], stacked_rev, "04  Reversed / Dark panel", DARK["muted"], None)]
 for box, fill, art, cap, capc, outline in tiles:
     p.card(box, fill, outline=outline)
     p.centre(fit(art, h=190), (box[0], box[1], box[2], box[3] - 40))
@@ -257,7 +263,7 @@ pages.append(p.save())
 # 09 · Colour
 p = Page(9, "Colour", "Seven colours. One clear system.", "Exact sRGB values. Three core colours, three accents and a daylight canvas.")
 def swatch(box, name, hex_, role):
-    p.card(box, hex_, 18, outline=LINE if hex_ in (PAPER,) else None)
+    p.card(box, hex_, 18, outline=LINE if hex_ == PAPER else None)
     ink = PAPER if hex_ in (NIGHT, BLUEPRINT) else NIGHT
     x, y = box[0] + 26, box[1] + 46
     p.text((x, y), name, semi(24), ink)
@@ -321,7 +327,8 @@ p.text((M, 920), "Keep long copy and interface text in Gilroy. Use Unbounded for
 pages.append(p.save())
 
 # 13 · Graphic system
-p = Page(13, "Graphic system", "Built from bricks.", "Use brick shapes and the zzz as quiet accents. Keep the builder itself intact.")
+p = Page(13, "Graphic system", "Built from bricks.",
+         "Use brick shapes and the two Zs as quiet accents. Keep the builder itself intact.")
 p.card((M, 230, 860, 760), BLUEPRINT, 22)
 p.text((M + 48, 360), "Wake\nup.", accent(92), PAPER, spacing=1.12)
 for (x0, y0, w) in [(560, 600, 200), (480, 668, 200), (690, 668, 140)]:
@@ -404,8 +411,8 @@ pages.append(p.save())
 p = Page(16, "Applications", "Calm where it counts.", "In the product, let the work take the lead.", NIGHT)
 win = (M, 230, W - M, 880)
 p.card(win, WHITE, 20)
-p.d.rounded_rectangle([win[0], win[1], win[0] + 250, win[3]], 20, fill=rgb("#ECF0F7"))
-p.d.rectangle([win[0] + 230, win[1], win[0] + 250, win[3]], fill=rgb("#ECF0F7"))
+p.d.rounded_rectangle([win[0], win[1], win[0] + 250, win[3]], 20, fill=rgb(LIGHT["surface"]))
+p.d.rectangle([win[0] + 230, win[1], win[0] + 250, win[3]], fill=rgb(LIGHT["surface"]))
 p.put(fit(horizontal, h=52), win[0] + 16, win[1] + 24)
 for i, item in enumerate(["Projects", "Builds", "Activity"]):
     y = win[1] + 130 + i * 52
@@ -445,9 +452,9 @@ lid = (920, 250, 1376, 660)
 p.card(lid, NIGHT, 28)
 p.centre(fit(builder_dark, h=250), lid)
 p.text((920, 710), "Laptop sticker", semi(20), NIGHT)
-p.text((920, 740), "Die-cut, with the Paper sticker border.\nUse the dark/ file on dark surfaces.", reg(17), MUTED)
+p.text((920, 740), "The Paper edge keeps the dark outline clear.\nUse the dark/ file on dark surfaces.", reg(17), MUTED)
 pages.append(p.save())
 
 pdf = ROOT / "brand" / "nobody-builds-brand-guidelines-v1.pdf"
-pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=144)
+pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=144, creationDate=None, modDate=None)
 print(f"build-guidelines: {len(pages)} pages in brand/guidelines/png/ and {pdf.name}")

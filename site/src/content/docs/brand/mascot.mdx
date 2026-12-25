@@ -7,26 +7,25 @@ import MascotGallery from '../../../components/MascotGallery.astro';
 
 ## Meet the builder
 
-The builder wears a yellow hard hat and a dark suit, and is fast asleep face-down on a half-built brick
-wall, three zzz floating up. It's the name, drawn: nobody builds.
+The builder wears a yellow hard hat and a blue hoodie, fast asleep on an unfinished orange brick wall
+with two blue Zs overhead. It's the name, drawn: nobody builds.
 
 <div class="nb-todo not-content"><strong>To fill in:</strong> the builder's name. Until it has one, write
 "the builder".</div>
 
 <MascotGallery />
 
-Every file is in [`mascot/`](https://github.com/Nobody-Builds/Nobody-Builds-Design/tree/main/mascot), cut from
-the Nobody Builds avatar. Nothing was redrawn.
+The files in [`mascot/`](https://github.com/Nobody-Builds/Nobody-Builds-Design/tree/main/mascot) are
+PNG exports of the vector masters in `brand/source/`.
 
 | Folder | What it is | Use it for |
 |---|---|---|
-| `mascot/` | **The builder**, cut out of its cream background, transparent PNG | Light surfaces, docs, the website, stickers |
-| `mascot/dark/` | **The builder for dark surfaces**, with a thin Paper sticker border | Night Shift and the dark theme's panels only |
-| `mascot/original/` | **The original avatar**, byte for byte, on its original cream square | Editing and new exports: nothing is lost |
+| `mascot/` | **The builder**, on a transparent background | Paper, white and other pale surfaces |
+| `mascot/dark/` | **The builder for dark surfaces**, with a thin Paper edge | Night Shift and dark panels |
+| `mascot/original/` | **The navy square**, exported at 1024 × 1024 | Square artwork |
 
-**On dark surfaces**, the builder's thick dark outline and suit almost disappear against Night Shift, so use
-the file from `dark/`: its Paper die-cut border keeps the builder readable, and the art inside is untouched.
-On Paper, white and the light brand colours, use the plain file.
+On Paper, the builder's own outline is enough. On Night Shift, use `dark/builder.png`. Its thin Paper
+edge follows the outside of the original dark outline so the hoodie and wall stay distinct.
 
 ## Why a builder asleep on the job
 
@@ -41,15 +40,14 @@ The name is a dare: nobody builds. The mascot answers it with a straight face.
 
 ## Colour
 
-The [brand colours](/brand/colour/) come from the builder: Blueprint from the zzz, Hard Hat from the
-hat, Brick from the wall. Paper is a cooler, daylight take on the
-drawing's cream background. The skin tone, the suit greys and the shading on the
-bricks belong to the artwork; don't reuse them as UI colours.
+The [brand colours](/brand/colour/) come from the builder. Blueprint comes from the hoodie, Hard Hat
+from the hat, Brick from the wall, Butter from the warm skin tone and Night Shift from the tile. Sky
+is a tint of the blue Zs, and Paper is the cool daylight canvas.
 
 ## Animation
 
 <div class="nb-todo not-content"><strong>Not yet.</strong> The builder only exists as a single still. A
-breathing loop, a zzz drift or a wake-up would come from new frames drawn to match; until then, use the
+breathing loop, a drift of the two Zs or a wake-up would come from new frames drawn to match; until then, use the
 still.</div>
 
 ## Where the builder shows up
@@ -68,9 +66,8 @@ The builder counts as the layout's [one bold moment](/brand/graphics/).
 
 1. **Don't recolour, filter or redraw** the builder. Use these files as they are.
 2. **Don't stretch, skew or mirror** it.
-3. **Don't add effects** such as shadows, glows, gradients or outlines. The one exception is the Paper
-   sticker border of the approved `dark/` file; don't draw your own.
+3. **Keep it flat.** Use the supplied `dark/` file for the Paper edge.
 4. **Don't wake the builder up** with an edit, or give it a different pose. New poses need new artwork.
-5. **Don't scale up the PNGs.** 280 px tall is the largest the builder gets.
+5. **Use SVG for larger artwork**, or render a PNG at the final size.
 6. **Keep clear space** of a quarter of the builder's height on every side.
 7. **Use the `dark/` file on dark surfaces.**

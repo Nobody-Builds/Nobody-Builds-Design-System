@@ -3,9 +3,9 @@
 Design system for the Nobody Builds GitHub org, modelled on SpaceWorks-HQ/SpaceWorks-Design (same folders,
 token names and Starlight site). Brand content is Nobody Builds' own.
 
-- **Artwork is raster and never redrawn.** The only source is `brand/source/avatar-460.png` (460 px GitHub
-  avatar) and its cut-out `brand/source/builder-cutout.png`. Every file in `logo/`, `icons/`, `mascot/` and
-  `brand/logo-masters.png` is generated: `python scripts/build-assets.py`. Don't edit outputs by hand.
+- **Artwork is vector.** The four SVG masters live in `brand/source/`. Rebuild the artwork in
+  `logo/`, `icons/`, `mascot/` and `brand/logo-masters.png` with `python scripts/build-assets.py`.
+  It reads the generated palette and uses `/opt/homebrew/bin/rsvg-convert` for PNGs.
 - **Tokens are generated:** edit values in `scripts/build-tokens.py`, run it; it refuses to write
   `tokens/tokens.css`/`tokens.json` if any WCAG pair fails. Keep the 53 token names per theme identical to the
   Space Works kit.

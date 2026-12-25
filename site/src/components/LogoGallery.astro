@@ -5,11 +5,11 @@ import { kitUrl } from './kit-url';
 const logos = [
   { file: 'lockup-stacked', name: 'Primary', use: 'Builder + two-line wordmark', surface: 'white' },
   { file: 'lockup-horizontal', name: 'Horizontal', use: 'Narrow headers', surface: 'butter' },
-  { file: 'symbol', name: 'Symbol', use: 'Recognition at a glance', surface: 'sky' },
-  { file: 'app-icon', name: 'App icon', use: 'Builder ≈ 62% of a Paper tile', surface: 'paper' },
+  { file: 'symbol', name: 'Symbol', use: 'Paper and light surfaces', surface: 'paper' },
+  { file: 'app-icon', name: 'App icon', use: 'Rounded Night Shift tile', surface: 'paper' },
   { file: 'lockup-stacked-reversed', name: 'Primary, reversed', use: 'Dark surfaces', surface: 'ink' },
   { file: 'lockup-horizontal-reversed', name: 'Horizontal, reversed', use: 'Dark surfaces', surface: 'ink' },
-  { file: 'symbol-dark', name: 'Symbol, dark', use: 'Night Shift or Blueprint', surface: 'blueprint' },
+  { file: 'symbol-dark', name: 'Symbol, dark', use: 'Paper edge on Night Shift', surface: 'ink' },
 ];
 ---
 
@@ -18,7 +18,11 @@ const logos = [
     logos.map((l) => (
       <figure class="nb-logo">
         <div class={`nb-logo__stage nb-surface--${l.surface}`}>
-          <img src={kitUrl(`logo/${l.file}.png`)} alt={`Nobody Builds ${l.name.toLowerCase()} logo`} loading="lazy" />
+          <img
+            src={kitUrl(`logo/${l.file}.png`)}
+            alt={`Sleeping builder on a brick wall, ${l.name.toLowerCase()} logo`}
+            loading="lazy"
+          />
         </div>
         <figcaption>
           <span>

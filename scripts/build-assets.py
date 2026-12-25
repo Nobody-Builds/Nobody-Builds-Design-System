@@ -1,32 +1,33 @@
-"""Builds every Nobody Builds logo, icon and mascot file from the two sources in brand/source/.
-
-    python scripts/build-assets.py        (from the repository root; needs scripts/requirements.txt)
-
-brand/source/avatar-460.png     the untouched GitHub avatar, the only copy of the artwork
-brand/source/builder-cutout.png the builder cut out of its cream background (scripts/cutout.py)
-
-The artwork is never redrawn: every file below is the same pixels, scaled, framed or bordered.
-"""
-import base64
+"""Build logo masters, icons, the social card and mascot PNGs from brand/source/*.svg."""
 import io
-import shutil
+import json
+import subprocess
+from copy import deepcopy
+from math import ceil
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "brand" / "source"
-
-NIGHT_SHIFT, BLUEPRINT, HARD_HAT = "#172033", "#2457A6", "#FDC521"
-SKY, BUTTER, BRICK, PAPER = "#CFE0F7", "#FFE8A3", "#EA724A", "#F5F7FB"
-SEVEN = [NIGHT_SHIFT, BLUEPRINT, HARD_HAT, SKY, BUTTER, BRICK, PAPER]
-
-art = Image.open(SRC / "builder-cutout.png").convert("RGBA")
+RSVG = "/opt/homebrew/bin/rsvg-convert"
+tokens = json.loads((ROOT / "tokens/tokens.json").read_text())
+BRAND = tokens["brand"]
+NIGHT, BLUEPRINT, HARD_HAT, SKY, PAPER = (
+    BRAND[name] for name in ("night-shift", "blueprint", "hard-hat", "sky", "paper")
+)
+NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", NS)
+BUILDER = "Builder in a yellow hard hat and blue hoodie, asleep on a brick wall with two blue Zs"
 
 
 def font(name, size):
-    """Pillow can't read WOFF/WOFF2, so decode the webfont to plain TrueType in memory."""
+    """Decode a webfont to TrueType for Pillow."""
     tt = TTFont(ROOT / "fonts" / name)
     tt.flavor = None
     buf = io.BytesIO()
@@ -35,140 +36,134 @@ def font(name, size):
     return ImageFont.truetype(buf, size)
 
 
-def rgb(hex_):
-    return tuple(int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+def svg(w, h, title, *children):
+    root = ET.Element("svg", xmlns=NS, viewBox=f"0 0 {w} {h}", width=str(w), height=str(h), role="img")
+    ET.SubElement(root, "title").text = title
+    root.extend(children)
+    return ET.tostring(root, encoding="utf-8") + b"\n"
 
 
-def fit(img, h):
-    return img.resize((round(img.width * h / img.height), h), Image.LANCZOS)
+def render(drawing, *args):
+    png = subprocess.run([RSVG, *args], input=drawing, capture_output=True, check=True).stdout
+    return Image.open(io.BytesIO(png)).convert("RGBA")
 
 
-def pad(img, p):
-    out = Image.new("RGBA", (img.width + 2 * p, img.height + 2 * p))
-    out.alpha_composite(img, (p, p))
-    return out
+def save(drawing, name, zoom="1"):
+    path = ROOT / name
+    path.with_suffix(".svg").write_bytes(drawing)
+    render(drawing, "--zoom", zoom).save(path.with_suffix(".png"), optimize=True)
 
 
-def sticker(img, r=7):
-    """The approved dark-surface treatment: a thin Paper die-cut border, art untouched."""
-    base = pad(img, r + 2)
-    a = base.getchannel("A").point(lambda v: 255 if v > 40 else 0)
-    a = a.filter(ImageFilter.MaxFilter(2 * r + 1)).filter(ImageFilter.GaussianBlur(0.8))
-    out = Image.new("RGBA", base.size, rgb(PAPER) + (0,))
-    out.putalpha(a)
-    out.alpha_composite(base)
-    return out
+source = ET.parse(SRC / "symbol.svg").getroot()
+X, Y, W, H = map(int, source.attrib["viewBox"].split())
+for node in source.iter():
+    node.tag = node.tag.removeprefix(f"{{{NS}}}")
+art = [node for node in source if node.tag != "title"]
+border = deepcopy(art[0])
+border.attrib.update(fill=PAPER, stroke=PAPER, **{"stroke-width": "55"})
 
 
-def text(lines, size, colour, leading=0.92):
-    """Lowercase Gilroy Bold wordmark, one or more lines, tight leading like the space works masters."""
-    f = font("Gilroy-Bold.woff", size)
-    boxes = [f.getbbox(t, anchor="ls") for t in lines]  # relative to the baseline
-    asc = -min(b[1] for b in boxes)
-    step = round(size * leading)
-    w = max(b[2] - b[0] for b in boxes)
-    h = step * (len(lines) - 1) + max(b[3] for b in boxes) + asc
-    im = Image.new("RGBA", (w, h))
-    d = ImageDraw.Draw(im)
-    for i, (t, b) in enumerate(zip(lines, boxes)):
-        d.text((-b[0], asc + i * step), t, font=f, fill=rgb(colour), anchor="ls")
-    return im.crop(im.getbbox())
+def mark(h, x, y, dark=False):
+    scale = h / H
+    group = ET.Element("g", transform=f"translate({x} {y}) scale({scale:.8f}) translate({-X} {-Y})")
+    group.extend([border, *art] if dark else art)
+    return group
 
 
-def lockup(mark, lines, colour, h, text_h):
-    m = fit(mark, h)
-    t = text(lines, 400, colour)
-    t = fit(t, text_h)
-    gap = round(h / 6)  # gap between symbol and wordmark: H / 6
-    im = Image.new("RGBA", (m.width + gap + t.width, h))
-    im.alpha_composite(m, (0, 0))
-    im.alpha_composite(t, (m.width + gap, (h - t.height) // 2))
-    return im
+wordmark_font = TTFont(ROOT / "fonts/Gilroy-Bold.woff")
+glyphs = wordmark_font.getGlyphSet()
+cmap = wordmark_font.getBestCmap()
+em = wordmark_font["head"].unitsPerEm
+metrics = font("Gilroy-Bold.woff", em)
 
 
-def tile(size, scale=0.62, radius=0.0):
-    t = Image.new("RGBA", (size, size))
-    ImageDraw.Draw(t).rounded_rectangle([0, 0, size - 1, size - 1], round(size * radius), fill=rgb(PAPER))
-    a = fit(art, round(size * scale))
-    t.alpha_composite(a, ((size - a.width) // 2, (size - a.height) // 2))
-    return t
+def wordmark(lines, colour, h, x, mid_y):
+    """Keep Gilroy Bold as outlines so downloaded lockups need no installed font."""
+    group = ET.Element("g", fill=colour)
+    bounds = []
+    for row, line in enumerate(lines):
+        for i, letter in enumerate(line):
+            if letter == " ":
+                continue
+            glyph = glyphs[cmap[ord(letter)]]
+            left = metrics.getlength(line[:i + 1]) - metrics.getlength(letter)
+            transform = (1, 0, 0, -1, left, round(em * 0.92 * row))
+            path, box = SVGPathPen(glyphs), BoundsPen(glyphs)
+            glyph.draw(TransformPen(path, transform))
+            glyph.draw(TransformPen(box, transform))
+            ET.SubElement(group, "path", d=path.getCommands())
+            bounds.append(box.bounds)
+    left, top = min(b[0] for b in bounds), min(b[1] for b in bounds)
+    right, bottom = max(b[2] for b in bounds), max(b[3] for b in bounds)
+    scale = h / (bottom - top)
+    group.set("transform", f"translate({x} {mid_y - h / 2:g}) scale({scale:.8f}) translate({-left:g} {-top:g})")
+    return group, ceil((right - left) * scale)
 
 
-def save(img, rel, svg=False, title="Nobody Builds"):
-    path = ROOT / rel
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, optimize=True)
-    if svg:  # SVG wrapper around the PNG: the artwork only exists as pixels
-        data = base64.b64encode(path.read_bytes()).decode("ascii")
-        w, h = img.size
-        path.with_suffix(".svg").write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'role="img" aria-labelledby="t"><title id="t">{title}</title>'
-            f'<image width="{w}" height="{h}" href="data:image/png;base64,{data}"/></svg>\n',
-            encoding="utf-8")
+def lockup(h, lines, dark=False, pad=0):
+    text_h = round(h * (0.8 if len(lines) == 2 else 0.42))
+    text_x = pad + round(h * W / H) + round(h / 6)
+    text, width = wordmark(lines, PAPER if dark else NIGHT, text_h, text_x, pad + h / 2)
+    return svg(text_x + width + pad, h + 2 * pad, "Nobody Builds", mark(h, pad, pad, dark), text)
 
 
-dark_art = sticker(art)
-H = art.height  # 280 px: the artwork's native height, never upscaled in the masters
+for suffix, dark, pad in (("", False, 24), ("-dark", True, 24)):
+    drawing = svg(round(280 * W / H) + 2 * pad, 280 + 2 * pad, BUILDER, mark(280, pad, pad, dark))
+    save(drawing, f"logo/symbol{suffix}", "2")
+    folder = "dark/" if dark else ""
+    render(drawing, "--zoom", "2").save(ROOT / f"mascot/{folder}builder.png", optimize=True)
 
-# logo/
-save(pad(art, 24), "logo/symbol.png", svg=True, title="Nobody Builds symbol")
-save(pad(dark_art, 16), "logo/symbol-dark.png", svg=True, title="Nobody Builds symbol for dark surfaces")
-save(tile(512, radius=0.22), "logo/app-icon.png", svg=True, title="Nobody Builds app icon")
-for name, mark, colour in (("", art, NIGHT_SHIFT), ("-reversed", dark_art, PAPER)):
-    save(pad(lockup(mark, ["nobody", "builds"], colour, H, round(H * 0.8)), 24),
-         f"logo/lockup-stacked{name}.png", svg=True, title="Nobody Builds logo")
-    save(pad(lockup(mark, ["nobody builds"], colour, H, round(H * 0.42)), 24),
-         f"logo/lockup-horizontal{name}.png", svg=True, title="Nobody Builds logo")
+for suffix, dark in (("", False), ("-reversed", True)):
+    for form, lines in (("stacked", ("nobody", "builds")), ("horizontal", ("nobody builds",))):
+        save(lockup(280, lines, dark, pad=24), f"logo/lockup-{form}{suffix}", "2")
 
-# icons/
-square = tile(1024, scale=0.66)
-for s in (16, 32, 180, 192, 512):
-    save(square.resize((s, s), Image.LANCZOS), f"icons/icon-{s}.png")
-save(square.resize((64, 64), Image.LANCZOS), "icons/favicon.png", svg=True, title="Nobody Builds")
-(ROOT / "icons" / "favicon.png").unlink()
+icon = ET.parse(SRC / "icon.svg").getroot()
+icon.attrib.update(width="512", height="512")
+save(ET.tostring(icon, encoding="utf-8") + b"\n", "logo/app-icon")
 
-og = Image.new("RGBA", (1200, 630), rgb(PAPER))
-ImageDraw.Draw(og).rounded_rectangle([40, 40, 1160, 590], 32, fill=rgb(SKY))
-lk = lockup(art, ["nobody", "builds"], NIGHT_SHIFT, 330, 264)
-og.alpha_composite(lk, ((1200 - lk.width) // 2, 120))
-sub = font("Gilroy-Medium.woff", 40)
+small = (SRC / "icon-small.svg").read_bytes()
+square = (SRC / "square.svg").read_bytes()
+(ROOT / "icons/favicon.svg").write_bytes(small)
+for size in (16, 32, 180, 192, 512):
+    side = str(size)
+    render(small if size <= 64 else square, "-w", side, "-h", side).save(
+        ROOT / f"icons/icon-{size}.png", optimize=True
+    )
+render(square).save(ROOT / "mascot/original/builder.png", optimize=True)
+
+og = Image.new("RGBA", (1200, 630), PAPER)
 d = ImageDraw.Draw(og)
-d.text((600, 535), "Design system", font=sub, fill=rgb(BLUEPRINT), anchor="mm")
-save(og.convert("RGB"), "icons/og-1200x630.png")
+d.rounded_rectangle([40, 40, 1160, 590], 32, fill=SKY)
+lk = render(lockup(330, ("nobody", "builds")))
+og.alpha_composite(lk, ((1200 - lk.width) // 2, 120))
+d.text((600, 535), "Design system", font=font("Gilroy-Medium.woff", 40), fill=BLUEPRINT, anchor="mm")
+og.convert("RGB").save(ROOT / "icons/og-1200x630.png", optimize=True)
 
-# mascot/
-save(pad(art, 24), "mascot/builder.png")
-save(pad(dark_art, 16), "mascot/dark/builder.png")
-shutil.copyfile(SRC / "avatar-460.png", ROOT / "mascot/original/builder.png")  # byte-for-byte
-
-# brand/logo-masters.png: the one-page overview, like the space works logo library
-sheet = Image.new("RGBA", (1440, 1150), rgb(PAPER))
+# One-page overview, like the Space Works logo library.
+sheet = Image.new("RGBA", (1440, 1150), PAPER)
 d = ImageDraw.Draw(sheet)
-d.text((64, 100), "Logo masters", font=font("Gilroy-Bold.woff", 56), fill=rgb(NIGHT_SHIFT), anchor="ls")
+d.text((64, 100), "Logo masters", font=font("Gilroy-Bold.woff", 56), fill=NIGHT, anchor="ls")
 d.text((64, 150), "The builder, as supplied. Keep the master proportions.", font=font("Gilroy-Regular.woff", 26),
-       fill=rgb(NIGHT_SHIFT), anchor="ls")
-small = font("Gilroy-Medium.woff", 20)
-d.text((64, 215), "Full colour", font=small, fill=rgb(BLUEPRINT), anchor="ls")
-d.rounded_rectangle([720, 190, 1376, 760], 24, fill=rgb(NIGHT_SHIFT))
-d.text((752, 230), "Reversed", font=small, fill=rgb(HARD_HAT), anchor="ls")
-for x, mark, colour, cap in ((64, art, NIGHT_SHIFT, NIGHT_SHIFT), (752, dark_art, PAPER, PAPER)):
-    st = lockup(mark, ["nobody", "builds"], colour, 200, 160)
-    sheet.alpha_composite(st, (x, 250))
-    d.text((x, 485), "Primary", font=small, fill=rgb(cap), anchor="ls")
-    hz = lockup(mark, ["nobody builds"], colour, 110, 46)
-    sheet.alpha_composite(hz, (x, 520))
-    d.text((x, 660), "Horizontal", font=small, fill=rgb(cap), anchor="ls")
-d.line([64, 800, 1376, 800], fill=rgb("#D3DAE6"), width=2)
-d.rounded_rectangle([40, 820, 330, 1080], 12, fill=(255, 255, 255))
-sheet.alpha_composite(tile(240, radius=0.22), (65, 830))
-d.text((64, 1110), "App tile", font=small, fill=rgb(NIGHT_SHIFT), anchor="ls")
-d.text((400, 880), "Seven colour styles", font=font("Gilroy-SemiBold.woff", 28), fill=rgb(NIGHT_SHIFT), anchor="ls")
-for i, c in enumerate(SEVEN):
+       fill=NIGHT, anchor="ls")
+small_font = font("Gilroy-Medium.woff", 20)
+d.text((64, 215), "Full colour", font=small_font, fill=BLUEPRINT, anchor="ls")
+d.rounded_rectangle([720, 190, 1376, 760], 24, fill=NIGHT)
+d.text((752, 230), "Reversed", font=small_font, fill=HARD_HAT, anchor="ls")
+for x, dark, label in ((64, False, NIGHT), (752, True, PAPER)):
+    sheet.alpha_composite(render(lockup(185, ("nobody", "builds"), dark)), (x, 250))
+    d.text((x, 485), "Primary", font=small_font, fill=label, anchor="ls")
+    sheet.alpha_composite(render(lockup(110, ("nobody builds",), dark)), (x, 520))
+    d.text((x, 660), "Horizontal", font=small_font, fill=label, anchor="ls")
+d.line([64, 800, 1376, 800], fill=tokens["light"]["line"], width=2)
+d.rounded_rectangle([40, 820, 330, 1080], 12, fill="white")
+sheet.alpha_composite(render((SRC / "icon.svg").read_bytes(), "-w", "240", "-h", "240"), (65, 830))
+d.text((64, 1110), "App tile", font=small_font, fill=NIGHT, anchor="ls")
+d.text((400, 880), "Seven colour styles", font=font("Gilroy-SemiBold.woff", 28), fill=NIGHT, anchor="ls")
+for i, c in enumerate(BRAND.values()):
     x = 400 + i * 136
-    d.rounded_rectangle([x, 905, x + 116, 1005], 10, fill=rgb(c), outline=rgb(NIGHT_SHIFT) if c == PAPER else None)
-    d.text((x, 1035), c, font=font("Gilroy-Regular.woff", 18), fill=rgb(NIGHT_SHIFT), anchor="ls")
-d.text((400, 1100), "Gilroy / primary", font=font("Gilroy-SemiBold.woff", 28), fill=rgb(NIGHT_SHIFT), anchor="ls")
-d.text((860, 1100), "Unbounded / accent", font=font("Unbounded-Variable.woff2", 28), fill=rgb(NIGHT_SHIFT), anchor="ls")
-save(sheet.convert("RGB"), "brand/logo-masters.png")
+    d.rounded_rectangle([x, 905, x + 116, 1005], 10, fill=c, outline=NIGHT if c == PAPER else None)
+    d.text((x, 1035), c, font=font("Gilroy-Regular.woff", 18), fill=NIGHT, anchor="ls")
+d.text((400, 1100), "Gilroy / primary", font=font("Gilroy-SemiBold.woff", 28), fill=NIGHT, anchor="ls")
+d.text((860, 1100), "Unbounded / accent", font=font("Unbounded-Variable.woff2", 28), fill=NIGHT, anchor="ls")
+sheet.convert("RGB").save(ROOT / "brand/logo-masters.png", optimize=True)
 print("build-assets: logo/, icons/, mascot/ and brand/logo-masters.png written")

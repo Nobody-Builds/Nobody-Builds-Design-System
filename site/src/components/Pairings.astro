@@ -1,13 +1,32 @@
 ---
-// The tested text/fill pairs, with their WCAG 2.x contrast ratios (scripts/build-tokens.py checks the full set).
+// Brand pairings use the same sRGB luminance calculation as scripts/build-tokens.py.
+import tokens from '../assets/kit/tokens.json';
+
+const brand = tokens.brand;
+const night = brand['night-shift'];
+const paper = brand.paper;
 const pairs = [
-  { label: 'Paper on blueprint', fg: '#F5F7FB', bg: '#2457A6', ratio: '6.55:1' },
-  { label: 'Night Shift on paper', fg: '#172033', bg: '#F5F7FB', ratio: '15.17:1', outlined: true },
-  { label: 'Night Shift on sky', fg: '#172033', bg: '#CFE0F7', ratio: '12.13:1' },
-  { label: 'Night Shift on hard hat', fg: '#172033', bg: '#FDC521', ratio: '10.21:1' },
-  { label: 'Night Shift on butter', fg: '#172033', bg: '#FFE8A3', ratio: '13.42:1' },
-  { label: 'Night Shift on brick', fg: '#172033', bg: '#EA724A', ratio: '5.43:1' },
+  { label: 'Paper on Blueprint', fg: paper, bg: brand.blueprint },
+  { label: 'Night Shift on Paper', fg: night, bg: paper, outlined: true },
+  { label: 'Night Shift on Sky', fg: night, bg: brand.sky },
+  { label: 'Night Shift on Hard Hat', fg: night, bg: brand['hard-hat'] },
+  { label: 'Night Shift on Butter', fg: night, bg: brand.butter },
+  { label: 'Night Shift on Brick', fg: night, bg: brand.brick },
 ];
+
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(fg: string, bg: string) {
+  const a = luminance(fg);
+  const b = luminance(bg);
+  return ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2);
+}
 ---
 
 <div class="nb-pairs not-content">
@@ -15,7 +34,7 @@ const pairs = [
     pairs.map((p) => (
       <div class:list={['nb-pair', { 'nb-pair--outlined': p.outlined }]} style={`background:${p.bg};color:${p.fg}`}>
         <span class="nb-pair__aa" aria-hidden="true">Aa</span>
-        <span class="nb-pair__ratio">{p.ratio}</span>
+        <span class="nb-pair__ratio">{contrast(p.fg, p.bg)}:1</span>
         <span class="nb-pair__label">{p.label}</span>
       </div>
     ))

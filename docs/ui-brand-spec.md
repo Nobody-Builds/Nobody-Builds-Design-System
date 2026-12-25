@@ -3,12 +3,11 @@
 How the Nobody Builds brand becomes an interface: every token and where it comes from, contrast, states,
 status pills, type scale, shape and logo use.
 
-**Source rule.** Every visual decision comes from one source: the builder illustration
-(`brand/source/avatar-460.png`). The palette is built around its two strongest colours, the blue zzz and the
-yellow hard hat, with the bricks and the background as supporting colours. The only colours outside it are the
-status green and red, because the drawing has neither.
+**Source rule.** The four SVGs in `brand/source/` are the artwork masters. The seven brand colours come from
+the navy field, hoodie, hard hat, bricks and face, with a tint of the blue Zs for Sky and a cool Paper canvas.
+The darker orange `#D15E35` stays in the artwork as brick shading. Green and red are reserved for statuses.
 
-**Reproducibility.** Every number in this document comes from `scripts/build-tokens.py`. It holds the values,
+**Reproducibility.** The token values and contrast ratios come from `scripts/build-tokens.py`. It holds the values,
 checks every documented text pair against WCAG 2.2 (4.5:1 text, 3:1 non-text UI) and refuses to write
 `tokens/tokens.css` and `tokens/tokens.json` if any pair fails. Run `python scripts/build-tokens.py -v` to print
 every ratio.
@@ -19,12 +18,21 @@ every ratio.
 
 | # | Decision | Why |
 |---|---|---|
-| D1 | The light canvas is **Paper** `#F5F7FB`, a cool blue-white, with white cards. Dark mode is **Night Shift**, a deep navy, with raised surfaces stepped toward blue-grey. No black. | Keeps the dark side of the palette blue. |
-| D2 | `accent` = **Blueprint** `#2457A6`, the zzz blue `#3976C4` taken deeper. In dark mode the accent is a lighter blue `#7FA8E8` with Night Shift labels. | The zzz blue itself fails small text both ways (4.20:1 with Paper). Blueprint reaches 6.41:1 with Paper; on Night Shift it is only 2.32:1, so dark mode lightens it. |
+| D1 | Paper in light mode, Night Shift in dark mode. | Navy comes from the logo. |
+| D2 | Blueprint for light actions, bright Z blue for dark actions. | Both labels clear 4.5:1. |
 | D3 | `brand` defaults to the accent and may be overridden per project. **`emphasis` = Hard Hat**, Nobody Builds' own, never overridden: one bold moment per layout. | Same contract as the Space Works kit. Yellow is louder as one moment than as every button. |
-| D4 | **Sky** `#CFE0F7` is the big light fill: the hero, the sidebar and `info`. **Butter** `#FFE8A3` is a small highlight. | Both take Night Shift text above 12:1. |
+| D4 | Sky fills large areas. Butter is a small highlight. | Both take Night Shift text above 13:1. |
 | D5 | `warn` = **Brick**. `success` is a soft green and `danger` a red, outside the seven. | The drawing has no green or red; status needs them. |
 | D6 | Token names are identical to the Space Works kit (53 per theme). | A project can switch kits without code changes. |
+
+Paper `#F5F7FB` is the light canvas with white cards. The dark canvas is the logo's Night Shift `#0D172E`.
+The sidebar uses the drawing's outline `#091022`, with raised surfaces stepped toward blue-grey.
+
+Paper on Blueprint `#2A62AB` reaches 5.70:1. Night Shift on the Z blue `#3B8BE5` reaches 5.10:1.
+That bright blue reaches 3.26:1 on Paper, so body links in light mode use Blueprint.
+
+Sky `#D0E1F7` blends 20% of the blue Zs into Paper. It fills the hero, light sidebar and `info`. Butter
+`#FDDCB7` comes from the warm skin tone. Night Shift reaches 13.40:1 on Sky and 13.65:1 on Butter.
 
 ## A. Tokens
 
@@ -33,59 +41,59 @@ Light and dark, with the contrast that matters for each. `on-*` is measured agai
 
 | Token | Light | Light contrast | Dark | Dark contrast |
 |---|---|---|---|---|
-| `bg` | `#F5F7FB` |  | `#172033` |  |
-| `surface` | `#ECF0F7` |  | `#1D2840` |  |
-| `panel` | `#FFFFFF` |  | `#22304B` |  |
-| `hover` | `#E4E9F2` |  | `#2A3957` |  |
-| `line` | `#D3DAE6` |  | `#3E4D6B` |  |
-| `outline` | `#7D8699` | 3.41 on `bg` (non-text) | `#8592AD` | 5.20 on `bg` (non-text) |
-| `ink` | `#172033` | 15.17 on `bg`, 16.27 on `panel` | `#F5F7FB` | 15.17 on `bg`, 12.30 on `panel` |
-| `muted` | `#4F5A70` | 6.46 on `bg`, 6.93 on `panel` | `#C3C8D2` | 9.69 on `bg`, 7.86 on `panel` |
-| `focus` | `#2457A6` | 6.55 on `bg` (non-text) | `#FDC521` | 10.21 on `bg` (non-text) |
-| `accent` | `#2457A6` |  | `#7FA8E8` |  |
-| `accent-hover` | `#1F4C92` |  | `#92B5EC` |  |
-| `accent-active` | `#1A417E` |  | `#A5C2EF` |  |
-| `on-accent` | `#F5F7FB` | 6.55 on `accent` | `#172033` | 6.72 on `accent` |
-| `accent-soft` | `#E3ECF8` |  | `#263A5C` |  |
-| `accent-ink` | `#2457A6` | 6.55 on `bg`, 5.90 on `accent-soft` | `#A9C8F0` | 9.46 on `bg`, 6.63 on `accent-soft` |
-| `brand` | `#2457A6` |  | `#7FA8E8` |  |
-| `brand-hover` | `#1F4C92` |  | `#92B5EC` |  |
-| `brand-active` | `#1A417E` |  | `#A5C2EF` |  |
-| `on-brand` | `#F5F7FB` | 6.55 on `brand` | `#172033` | 6.72 on `brand` |
-| `brand-soft` | `#E3ECF8` |  | `#263A5C` |  |
-| `brand-ink` | `#2457A6` | 6.55 on `bg`, 5.90 on `brand-soft` | `#A9C8F0` | 9.46 on `bg`, 6.63 on `brand-soft` |
-| `brand-boundary` | `#2457A6` | 6.55 on `bg` (non-text) | `#A9C8F0` | 9.46 on `bg` (non-text) |
-| `emphasis` | `#FDC521` |  | `#FDC521` |  |
-| `emphasis-hover` | `#FDCD45` |  | `#FDCD45` |  |
-| `emphasis-active` | `#FED66A` |  | `#FED66A` |  |
-| `on-emphasis` | `#172033` | 10.21 on `emphasis` | `#172033` | 10.21 on `emphasis` |
+| `bg` | `#F5F7FB` |  | `#0D172E` |  |
+| `surface` | `#ECF0F7` |  | `#15213A` |  |
+| `panel` | `#FFFFFF` |  | `#1A2945` |  |
+| `hover` | `#E4E9F2` |  | `#223453` |  |
+| `line` | `#D3DAE6` |  | `#374968` |  |
+| `outline` | `#7D8699` | 3.41 on `bg` (non-text) | `#8592AD` | 5.69 on `bg` (non-text) |
+| `ink` | `#0D172E` | 16.61 on `bg`, 17.81 on `panel` | `#F5F7FB` | 16.61 on `bg`, 13.53 on `panel` |
+| `muted` | `#4F5A70` | 6.46 on `bg`, 6.93 on `panel` | `#C3C8D2` | 10.61 on `bg`, 8.65 on `panel` |
+| `focus` | `#2A62AB` | 5.70 on `bg` (non-text) | `#FECB38` | 11.72 on `bg` (non-text) |
+| `accent` | `#2A62AB` |  | `#3B8BE5` |  |
+| `accent-hover` | `#245698` |  | `#5C9DEC` |  |
+| `accent-active` | `#1E4985` |  | `#7DAFF1` |  |
+| `on-accent` | `#F5F7FB` | 5.70 on `accent` | `#0D172E` | 5.10 on `accent` |
+| `accent-soft` | `#E3ECF8` |  | `#203555` |  |
+| `accent-ink` | `#2A62AB` | 5.70 on `bg`, 5.13 on `accent-soft` | `#A9C8F0` | 10.35 on `bg`, 7.17 on `accent-soft` |
+| `brand` | `#2A62AB` |  | `#3B8BE5` |  |
+| `brand-hover` | `#245698` |  | `#5C9DEC` |  |
+| `brand-active` | `#1E4985` |  | `#7DAFF1` |  |
+| `on-brand` | `#F5F7FB` | 5.70 on `brand` | `#0D172E` | 5.10 on `brand` |
+| `brand-soft` | `#E3ECF8` |  | `#203555` |  |
+| `brand-ink` | `#2A62AB` | 5.70 on `bg`, 5.13 on `brand-soft` | `#A9C8F0` | 10.35 on `bg`, 7.17 on `brand-soft` |
+| `brand-boundary` | `#2A62AB` | 5.70 on `bg` (non-text) | `#A9C8F0` | 10.35 on `bg` (non-text) |
+| `emphasis` | `#FECB38` |  | `#FECB38` |  |
+| `emphasis-hover` | `#FED356` |  | `#FED356` |  |
+| `emphasis-active` | `#FEDB74` |  | `#FEDB74` |  |
+| `on-emphasis` | `#0D172E` | 11.72 on `emphasis` | `#0D172E` | 11.72 on `emphasis` |
 | `emphasis-soft` | `#FFF6D6` |  | `#3A3424` |  |
 | `success` | `#A6D98F` |  | `#A6D98F` |  |
 | `success-hover` | `#95CA7E` |  | `#95CA7E` |  |
 | `success-active` | `#84BA6E` |  | `#84BA6E` |  |
-| `on-success` | `#172033` | 10.03 on `success` | `#172033` | 10.03 on `success` |
+| `on-success` | `#0D172E` | 10.98 on `success` | `#0D172E` | 10.98 on `success` |
 | `success-soft` | `#F1F9EC` |  | `#26382F` |  |
-| `success-ink` | `#3B6B2B` | 5.89 on `bg`, 5.87 on `success-soft` | `#A6D98F` | 10.03 on `bg`, 7.66 on `success-soft` |
-| `warn` | `#EA724A` |  | `#EA724A` |  |
-| `warn-hover` | `#EC8261` |  | `#EC8261` |  |
-| `warn-active` | `#EF9377` |  | `#EF9377` |  |
-| `on-warn` | `#172033` | 5.43 on `warn` | `#172033` | 5.43 on `warn` |
+| `success-ink` | `#3B6B2B` | 5.89 on `bg`, 5.87 on `success-soft` | `#A6D98F` | 10.98 on `bg`, 7.66 on `success-soft` |
+| `warn` | `#FB804C` |  | `#FB804C` |  |
+| `warn-hover` | `#FC9064` |  | `#FC9064` |  |
+| `warn-active` | `#FDA07D` |  | `#FDA07D` |  |
+| `on-warn` | `#0D172E` | 7.03 on `warn` | `#0D172E` | 7.03 on `warn` |
 | `warn-soft` | `#FCEBE4` |  | `#3B2C2B` |  |
-| `warn-ink` | `#A3412A` | 5.85 on `bg`, 5.42 on `warn-soft` | `#F2A88E` | 8.34 on `bg`, 6.81 on `warn-soft` |
-| `info` | `#CFE0F7` |  | `#CFE0F7` |  |
+| `warn-ink` | `#A3412A` | 5.85 on `bg`, 5.42 on `warn-soft` | `#F2A88E` | 9.13 on `bg`, 6.81 on `warn-soft` |
+| `info` | `#D0E1F7` |  | `#D0E1F7` |  |
 | `info-hover` | `#BDD3F1` |  | `#BDD3F1` |  |
 | `info-active` | `#ABC6EB` |  | `#ABC6EB` |  |
-| `on-info` | `#172033` | 12.13 on `info` | `#172033` | 12.13 on `info` |
+| `on-info` | `#0D172E` | 13.40 on `info` | `#0D172E` | 13.40 on `info` |
 | `info-soft` | `#EEF4FC` |  | `#24344F` |  |
-| `info-ink` | `#2457A6` | 6.55 on `bg`, 6.35 on `info-soft` | `#CFE0F7` | 12.13 on `bg`, 9.33 on `info-soft` |
+| `info-ink` | `#2A62AB` | 5.70 on `bg`, 5.53 on `info-soft` | `#D0E1F7` | 13.40 on `bg`, 9.41 on `info-soft` |
 | `danger` | `#B91C1C` |  | `#FCA5A5` |  |
 | `danger-hover` | `#991B1B` |  | `#FDB9B6` |  |
 | `danger-active` | `#851E1D` |  | `#FDC9C3` |  |
-| `on-danger` | `#F5F7FB` | 6.03 on `danger` | `#172033` | 8.57 on `danger` |
+| `on-danger` | `#F5F7FB` | 6.03 on `danger` | `#0D172E` | 9.38 on `danger` |
 | `danger-line` | `#FCA5A5` |  | `#7C6261` |  |
-| `sidebar` | `#CFE0F7` |  | `#121A2B` |  |
-| `sidebar-hover` | `#E0EBFA` |  | `#2A3957` |  |
-| `sidebar-active` | `#2457A6` |  | `#7FA8E8` |  |
+| `sidebar` | `#D0E1F7` |  | `#091022` |  |
+| `sidebar-hover` | `#E0EBFA` |  | `#223453` |  |
+| `sidebar-active` | `#2A62AB` |  | `#3B8BE5` |  |
 
 `--shadow-color` is Night Shift in both themes (CSS only; shadows are off by default, see E).
 
@@ -138,10 +146,11 @@ artwork.
 ## F. Logo in product
 
 - **Header:** `logo/lockup-horizontal` on light, `lockup-horizontal-reversed` on dark.
-- **Favicon and app icon:** `icons/`, the builder ≈ 66 % of a Paper square (app tile: ≈ 62 % with a 22 %
-  corner radius).
-- **Empty states and errors:** the builder alone (`mascot/`), `mascot/dark/` on dark surfaces.
-- The artwork is raster (460 px source). Never show the builder taller than 280 px.
+- **Favicon and app icon:** the tuned `icon-small.svg` master at 16–64 px, the rounded navy app tile for
+  launchers and the full-bleed navy square for the larger PNG icons.
+- **Empty states and errors:** use the builder's original outline on Paper. On Night Shift use
+  `mascot/dark/`, which adds a thin Paper edge behind that outline.
+- Use SVG for larger artwork or render a PNG at the final size.
 
 ## G. Icons
 
@@ -152,4 +161,3 @@ carry meaning on Paper. Pair unfamiliar icons with labels.
 
 - What Nobody Builds makes, and for whom (copy on the introduction page and README).
 - The builder's name.
-- Whether to commission a vector or higher-resolution version of the builder.

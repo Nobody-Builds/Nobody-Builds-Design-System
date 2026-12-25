@@ -5,10 +5,8 @@ description: Where the Nobody Builds design kit comes from, and the licences tha
 
 ## Visual identity
 
-The builder illustration is the Nobody Builds avatar on GitHub; the untouched 460 × 460 file is kept in
-`brand/source/avatar-460.png` and `mascot/original/`. The palette is built from its blue zzz and yellow
-hard hat, and every logo, icon and mascot file is that drawing, cut out, framed or bordered by
-`scripts/build-assets.py`.
+The builder's vector artwork lives in `brand/source/`. Its colours provide the palette, and
+`scripts/build-assets.py` makes the logo, icon and mascot files from the four SVG masters.
 
 The structure of this kit and site follows the
 [Space Works design system](https://github.com/SpaceWorks-HQ/SpaceWorks-Design): the same folders, token

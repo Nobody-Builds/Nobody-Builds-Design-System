@@ -5,9 +5,11 @@
 | `nobody-builds-brand-guidelines-v1.pdf` | The brand guidelines, all 17 pages in one PDF |
 | `guidelines/png/01.png` … `17.png` | The same pages as 1440 × 1000 PNGs |
 | `logo-masters.png` | The one-page logo overview: lockups in full colour and reversed, the app tile, the seven colours, Gilroy and Unbounded |
-| `source/avatar-460.png` | The Nobody Builds GitHub avatar, untouched. The only copy of the artwork |
-| `source/builder-cutout.png` | The builder cut out of the avatar's cream background by `scripts/cutout.py` |
+| `source/symbol.svg` | Background-free builder, used for symbols and lockups |
+| `source/icon.svg` | Rounded Night Shift app tile |
+| `source/icon-small.svg` | Simplified tile drawn for 16–64 px, including the favicon |
+| `source/square.svg` | Full-bleed Night Shift square for larger icon PNGs and the square mascot export |
 
-Everything in `logo/`, `icons/`, `mascot/` and `logo-masters.png` is generated from `source/` by
-`python scripts/build-assets.py`; the guidelines pages and PDF by `python scripts/build-guidelines.py`
-(run it after `build-assets.py`). Edit the sources and scripts, never the outputs.
+Run `python scripts/build-tokens.py` before `python scripts/build-assets.py`. The asset script renders
+the four SVGs with `/opt/homebrew/bin/rsvg-convert` and writes the artwork in `logo/`, `icons/`, `mascot/`
+and `logo-masters.png`. Run `python scripts/build-guidelines.py` last to regenerate the pages and PDF.
