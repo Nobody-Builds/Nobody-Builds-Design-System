@@ -1,7 +1,7 @@
 {
   "name": "nobodybuilds-design-site",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "The Nobody Builds design system site: brand, logo, mascot, colour, type, tokens and UI specs.",
   "license": "AGPL-3.0-or-later",

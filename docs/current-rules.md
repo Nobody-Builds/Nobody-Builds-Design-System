@@ -30,7 +30,7 @@ Gilroy for everything. Unbounded for one short phrase per layout. Body text is 1
 
 ## CR-BUILDER Nobu, the builder
 
-Use the logo and Nobu as supplied. One builder per screen. The builder is asleep and never smiles, in the logo, a banner or any new drawing. It suits empty states, first run and success. Never put it beside an error, a payment, a deletion or an approval.
+Use the logo and Nobu as supplied. One builder per screen. In the logo he is asleep. He never smiles, and his eyes are always single lines, in any drawing or animation. Each logo follows the [logo family](logo-family.md). It suits empty states, first run and success. Never put it beside an error, a payment, a deletion or an approval.
 
 ## CR-FOCUS Keyboard and touch
 

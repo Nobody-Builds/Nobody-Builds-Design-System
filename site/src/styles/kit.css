@@ -112,6 +112,26 @@
 }
 .nb-logo__links a:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
 
+/* 3D Nobu: each card shows the light file on Paper beside the dark file on Night Shift. */
+.nb-logos.nb-nobu { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); }
+.nb-logos.nb-nobu--hero { grid-template-columns: 1fr; }
+.nb-nobu__stages { display: grid; grid-template-columns: 1fr 1fr; }
+.nb-nobu__stages .nb-logo__stage { height: 14rem; padding: 0.75rem; }
+.nb-nobu__stages img { max-height: 12.5rem; }
+.nb-nobu--hero .nb-nobu__stages .nb-logo__stage { height: 22rem; }
+.nb-nobu--hero .nb-nobu__stages img { max-height: 20rem; }
+.nb-nobu__play {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--sl-color-text-accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sl-color-text-accent);
+  cursor: pointer;
+}
+
 /* Guideline pages */
 .nb-pages {
   display: grid;

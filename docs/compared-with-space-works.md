@@ -20,6 +20,8 @@ Checked on 29 December 2026 against the Space Works Design System 2.8.0. The goa
 
 Approval card, agent activity, work in progress, and the [rules for agents](product-rules.md#4-agents).
 
+Since 1.1.0, [Nobu](nobu.md) also has poses, emotions and loops, like the Space Works mascot.
+
 ## Left out on purpose
 
 | Space Works has | Why not here |
@@ -36,7 +38,6 @@ Approval card, agent activity, work in progress, and the [rules for agents](prod
 | Gap | What it needs |
 |---|---|
 | Real screenshots of patterns | A product that can be shown in public |
-| Mascot poses, expressions and loops. Space Works has 12 poses and 14 loops | The owner's choice of artwork |
 | Brand guidelines in a second edition | The answers under "Still open" in [Decisions](decisions.md#still-open) |
 | iOS and Android starters | A phone app |
 | A test with people and screen readers | Screens to test |

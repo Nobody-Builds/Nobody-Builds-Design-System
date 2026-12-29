@@ -47,7 +47,7 @@ python3 scripts/check.py && (cd site && npm ci && npm run build)
 Products use the kit as a submodule, fixed to one commit. Update it on purpose, read the changelog, and look at the screens in both themes:
 
 ```bash
-git -C design fetch --tags && git -C design checkout v1.0.0
+git -C design fetch --tags && git -C design checkout vX.Y.Z
 ```
 
 ## The same for products

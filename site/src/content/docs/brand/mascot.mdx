@@ -1,72 +1,61 @@
 ---
 title: Mascot
-description: Meet the builder. Why a builder asleep on the job, the files, colour and how to use it.
+description: Meet Nobu, the builder asleep on the job. His poses, emotions and loops, and where he belongs.
 ---
 
 import MascotGallery from '../../../components/MascotGallery.astro';
+import NobuGallery from '../../../components/NobuGallery.astro';
 
-## Meet the builder
+## Meet Nobu
 
-The builder wears a yellow hard hat and a blue hoodie, fast asleep on an unfinished orange brick wall
-with two blue Zs overhead. It's the name, drawn: nobody builds.
+Nobu is the builder from the logo, in 3D: yellow hard hat, blue hoodie, messy dark hair, an orange brick
+wall and two blue Zs. It's the name, drawn: nobody builds.
 
-His name is **Nobu**. He is asleep, and he never smiles.
+He is lazy and always sleepy, and he never smiles.
+
+<NobuGallery set="hero" />
+
+The full guide, with his voice, movement, colours and rules, is in [Nobu](/specs/nobu/).
+
+## Poses
+
+<NobuGallery set="poses" />
+
+## Faces
+
+Each eye is always one thick rounded line, as in the logo. Never eyeballs, pupils or open eyes.
+
+<NobuGallery set="faces" />
+
+## Emotions
+
+Press Play to see how each feeling moves. In a working tool, use the face, not the loop.
+
+<NobuGallery set="emotions" />
+
+## Body loops
+
+Loops belong on a landing page or a first run. Show one per screen, with a way to stop it, and a still when reduced motion is on.
+
+<NobuGallery set="loops" />
+
+## The logo art
+
+The flat builder is still the logo. 3D Nobu never replaces it in the header, favicon, app icon, lockups or
+formal documents.
 
 <MascotGallery />
 
-The files in [`mascot/`](https://github.com/Nobody-Builds/Nobody-Builds-Design-System/tree/main/mascot) are
-PNG exports of the vector masters in `brand/source/`.
+## Where he belongs
 
-| Folder | What it is | Use it for |
-|---|---|---|
-| `mascot/` | **The builder**, on a transparent background | Paper, white and other pale surfaces |
-| `mascot/dark/` | **The builder for dark surfaces**, with a thin Paper edge | Night Shift and dark panels |
-| `mascot/original/` | **The navy square**, exported at 1024 × 1024 | Square artwork |
+- Empty states, first run and success.
+- The website, docs, social posts, stickers and merch.
+- One builder per screen, as its [one bold moment](/brand/graphics/).
+- Never beside an error, a payment, a deletion or an approval.
 
-On Paper, the builder's own outline is enough. On Night Shift, use `dark/builder.png`. Its thin Paper
-edge follows the outside of the original dark outline so the hoodie and wall stay distinct.
+## Keep him intact
 
-## Why a builder asleep on the job
-
-The name is a dare: nobody builds. The mascot answers it with a straight face.
-
-| What the builder does | What it says about Nobody Builds |
-|---|---|
-| **Fell asleep on the job.** | We don't take ourselves too seriously. |
-| **On a wall that's already half built.** | The work is real, and it's started. |
-| **Still wearing the hard hat.** | Even resting, ready to build. |
-| **Sleeps on the bricks, not in a bed.** | Close to the work. Hands-on, not hands-off. |
-
-## Colour
-
-The [brand colours](/brand/colour/) come from the builder. Blueprint comes from the hoodie, Hard Hat
-from the hat, Brick from the wall, Butter from the warm skin tone and Night Shift from the tile. Sky
-is a tint of the blue Zs, and Paper is the cool daylight canvas.
-
-## Animation
-
-<div class="nb-todo not-content"><strong>Not yet.</strong> The builder only exists as a single still. A
-breathing loop, a drift of the two Zs or a wake-up would come from new frames drawn to match; until then, use the
-still.</div>
-
-## Where the builder shows up
-
-The builder is the logo **and** the mascot, so the difference is in how it's used.
-
-| As the mascot, on its own | As the logo, with the wordmark or the app tile |
-|---|---|
-| Empty states, onboarding, loading, success, 404 and error pages | The site header, favicon and app icon |
-| The website hero, docs, social posts | Legal pages and formal documents |
-| Stickers, merch and event signage | Anywhere the brand must be identified |
-
-The builder counts as the layout's [one bold moment](/brand/graphics/).
-
-## Keep the builder intact
-
-1. **Don't recolour, filter or redraw** the builder. Use these files as they are.
-2. **Don't stretch, skew or mirror** it.
-3. **Keep it flat.** Use the supplied `dark/` file for the Paper edge.
-4. **Don't wake the builder up** with an edit, or give it a different pose. New poses need new artwork.
-5. **Use SVG for larger artwork**, or render a PNG at the final size.
-6. **Keep clear space** of a quarter of the builder's height on every side.
-7. **Use the `dark/` file on dark surfaces.**
+- Use the files as they are. Don't recolour, stretch, mirror or add effects.
+- On a dark surface, use the `dark/` version.
+- Keep clear space of a quarter of his height on every side.
+- Never give him a smile.

@@ -1,0 +1,105 @@
+---
+// 3D Nobu from mascot/nobu/. Each card shows the light file and its twin from mascot/nobu/dark/.
+// Loops show their still until someone presses Play, one card at a time.
+import { kitUrl } from './kit-url';
+
+interface Props {
+  set: 'hero' | 'poses' | 'faces' | 'emotions' | 'loops';
+}
+
+// [file, name, use, alt, still for a loop]
+type Item = [string, string, string, string, string?];
+
+const faces: [string, string, string, string][] = [
+  ['asleep', 'Asleep', 'Empty states, avatars', 'Nobu asleep, breathing slowly'],
+  ['sleepy', 'Sleepy', 'First run, welcome back', 'Nobu nearly dozing, then jerking awake'],
+  ['yawn', 'Yawn', 'Social posts, merch', 'Nobu yawning'],
+  ['grumpy', 'Grumpy', 'Stickers, social posts', 'Nobu huffing with low brows'],
+  ['surprised', 'Surprised', 'The first thing built', 'Nobu surprised, hat hopping'],
+  ['thinking', 'Thinking', 'First-run setup wait', 'Nobu tilting his head and drifting off'],
+  ['proud', 'Proud', 'Finished, all done', 'Nobu lifting his chin, then nodding off'],
+  ['sad', 'Sad', 'Nothing found, public pages', 'Nobu with his head sinking'],
+];
+
+const sets: Record<Props['set'], Item[]> = {
+  hero: [['nobu', 'Nobu', 'Hero', 'Nobu asleep on a half-built brick wall, with two blue Zs']],
+  poses: [
+    ['poses/on-the-wall', 'On the wall', 'Empty states', 'Nobu asleep on the wall'],
+    ['poses/standing-nap', 'Standing nap', 'A quiet corner of a landing page', 'Nobu asleep on his feet'],
+    ['poses/carrying-a-brick', 'Carrying a brick', 'First run', 'Nobu sleepily carrying a brick'],
+    ['poses/sitting', 'Sitting', 'About pages, docs, social', 'Nobu sitting down, half asleep'],
+    ['poses/lazy-wave', 'Lazy wave', 'Welcome', 'Nobu giving a slow wave'],
+    ['poses/shrug', 'Shrug', 'No match', 'Nobu shrugging'],
+    ['poses/pointing', 'Pointing', 'A hint or the next step', 'Nobu pointing'],
+  ],
+  faces: faces.map(([id, name, use]) => [`faces/${id}`, name, use, `Nobu looking ${id}`]),
+  emotions: faces.map(([id, name, use, alt]) => [`loops/emotions/${id}`, name, use, alt, `faces/${id}`]),
+  loops: [
+    ['loops/sleeping', 'Sleeping', 'Landing page', 'Nobu sleeping on the wall', 'poses/on-the-wall'],
+    ['loops/yawning', 'Yawning', 'Landing page, social', 'Nobu yawning', 'views/front'],
+    ['loops/nodding-off', 'Nodding off', 'Landing page, social', 'Nobu nodding off', 'views/front'],
+    ['loops/lazy-wave', 'Lazy wave', 'First-run welcome', 'Nobu giving a slow wave', 'poses/lazy-wave'],
+    ['loops/sleepwalking', 'Sleepwalking', 'Landing page, social', 'Nobu sleepwalking', 'poses/standing-nap'],
+  ],
+};
+
+const { set } = Astro.props;
+const url = (path: string) => kitUrl(`mascot/nobu/${path}`);
+const tones = [
+  { dir: '', surface: 'paper' },
+  { dir: 'dark/', surface: 'ink' },
+];
+---
+
+<div class:list={['nb-logos', 'nb-nobu', 'not-content', { 'nb-nobu--hero': set === 'hero' }]}>
+  {
+    sets[set].map(([file, name, use, alt, still]) => (
+      <figure class="nb-logo nb-logo--mascot">
+        <div class="nb-nobu__stages">
+          {tones.map(({ dir, surface }) => (
+            <div class={`nb-logo__stage nb-surface--${surface}`}>
+              <img
+                src={url(`${dir}${still ?? file}.webp`)}
+                data-still={still && url(`${dir}${still}.webp`)}
+                data-loop={still && url(`${dir}${file}.webp`)}
+                alt={dir ? `${alt}, dark-surface version` : alt}
+                width="512"
+                height="512"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+        <figcaption>
+          <span>
+            <strong>{name}</strong>
+            <span class="nb-logo__use">{use}</span>
+          </span>
+          <span class="nb-logo__links">
+            {still && <button type="button" class="nb-nobu__play" aria-label={`Play ${name}`}>Play</button>}
+            <a href={url(`${file}.${still ? 'gif' : 'png'}`)} download>{still ? 'GIF' : 'PNG'}</a>
+            <a href={url(`${file}.webp`)} download>WebP</a>
+            <a href={url(`dark/${file}.webp`)} download>Dark WebP</a>
+          </span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<script>
+  const set = (button: HTMLButtonElement, playing: boolean) => {
+    const name = button.getAttribute('aria-label')!.replace(/^(Play|Stop) /, '');
+    button.textContent = playing ? 'Stop' : 'Play';
+    button.setAttribute('aria-label', `${button.textContent} ${name}`);
+    for (const img of button.closest('figure')!.querySelectorAll<HTMLImageElement>('img[data-loop]'))
+      img.src = playing ? img.dataset.loop! : img.dataset.still!;
+  };
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.nb-nobu__play')];
+  for (const button of buttons)
+    button.addEventListener('click', () => {
+      const play = button.textContent === 'Play';
+      for (const other of buttons) if (other !== button) set(other, false);
+      set(button, play);
+    });
+</script>

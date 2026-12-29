@@ -1,7 +1,7 @@
 # Nobody-Builds-Design-System
 
 The Nobody Builds design system: brand, logo masters, the builder mascot, icons, fonts, design tokens, components
-and product rules. Version [1.0.0](docs/changelog.md). Use it as a git submodule in any Nobody Builds project so every surface draws from one source.
+and product rules. Version [1.1.0](docs/changelog.md). Use it as a git submodule in any Nobody Builds project so every surface draws from one source.
 
 ```bash
 git submodule add https://github.com/Nobody-Builds/Nobody-Builds-Design-System.git design
@@ -17,7 +17,7 @@ repository by `site/` on every push to `main`. To run it locally: `cd site && np
 |---|---|
 | `brand/` | Vector sources, the logo overview, and the 17-page brand guidelines in PNG and PDF |
 | `logo/` | Seven vector and PNG masters for the symbol, lockups and app tile |
-| `mascot/` | The builder in transparent, Paper-edged and navy square PNGs |
+| `mascot/` | Nobu: the logo drawing as PNGs, and `nobu/`, the animated 3D character |
 | `icons/` | `favicon.svg`, PNG app icons (16, 32, 180, 192, 512) and the 1200×630 social card |
 | `fonts/` | Gilroy Regular, Medium, Semibold and Bold (WOFF), plus Unbounded (WOFF2). Legacy faces retained. See `fonts/README.md`. |
 | `tokens/` | `tokens.css` (`@font-face` + light/dark colour variables as RGB triplets) and `tokens.json` (the same colours as hex, plus the seven brand colours) |
@@ -30,7 +30,7 @@ repository by `site/` on every push to `main`. To run it locally: `cd site && np
 ## Brand at a glance
 
 - **Colours ("Daylight"):** Night Shift `#0D172E`, Blueprint `#2A62AB`, Hard Hat `#FECB38`, Sky `#D0E1F7`,
-  Butter `#FDDCB7`, Brick `#FB804C`, Paper `#F5F7FB`. The colours come from the new builder drawing.
+  Butter `#FDDCB7`, Brick `#FB804C`, Paper `#F5F7FB`. The colours come from the logo drawing. Every product logo follows the [logo family](docs/logo-family.md).
   Blue does the work, yellow is the one bold moment. Never yellow or Brick text on Paper. Every status
   pairs colour with a word or icon.
 - **Type:** Gilroy Semibold/Bold for headings, Gilroy Regular/Medium for body and interface text,
@@ -39,7 +39,7 @@ repository by `site/` on every push to `main`. To run it locally: `cd site && np
   space is a quarter of the builder's height on every side. Start at 48 px tall for the symbol and 180 px
   wide for the primary lockup. Use the tuned app icon at 16–64 px and SVG for larger artwork.
 - **Mascot:** Nobu, the same builder, asleep on the job on a half-built brick wall. It's the joke in the name. The
-  friendly face for empty states, onboarding and merch. See [mascot/README.md](mascot/README.md).
+  friendly face for empty states, onboarding and merch. He never smiles. See [his guide](docs/nobu.md).
 - **Voice:** clear, warm and specific, with a dry sense of humour, never in an error. "Nothing built yet. Lay
   the first brick." Brand name in copy: Nobody Builds. Wordmark: nobody builds.
 

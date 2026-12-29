@@ -4,6 +4,8 @@ Why things are the way they are. Newest first. A decision is never deleted: a la
 
 | ID | Decision | By | Status |
 |---|---|---|---|
+| NB-20 | Nobu has single-line eyes in every emotion | Owner | Current |
+| NB-19 | Three logos set the palette | Owner | Current |
 | NB-18 | The builder is called Nobu | Owner | Current |
 | NB-17 | The builder never smiles | Owner | Current |
 | NB-16 | Gilroy stays the main typeface | Owner | Current |
@@ -24,6 +26,14 @@ Why things are the way they are. Newest first. A decision is never deleted: a la
 | NB-1 | Same folders and token names as Space Works | Owner | Current |
 
 ## 30 December 2026
+
+### NB-20 Nobu has single-line eyes in every emotion
+
+**Why:** the owner's choice. The lines are what makes him the builder in the logo. Feeling comes from their curve, tilt and height, and from how he moves. See [Nobu](nobu.md).
+
+### NB-19 Three logos set the palette
+
+**Why:** the owner wants one family. The organisation's logo and two product logos show the same builder on a different thing. The organisation's colour values are the standard, and older logos are retired. See [Logo family](logo-family.md).
 
 ### NB-18 The builder is called Nobu
 
@@ -105,9 +115,9 @@ Why things are the way they are. Newest first. A decision is never deleted: a la
 
 ## Still open
 
-Only the owner can answer these:
+Only the owner can answer this:
 
-- How far the 3D Nobu goes: poses, loops and dark versions.
+- Whether Nobu gets more poses, and an outfit for each product.
 
 ## Add one
 

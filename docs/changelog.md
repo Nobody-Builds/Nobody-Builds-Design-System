@@ -2,6 +2,13 @@
 
 Newest first. Each version says what a product using the kit will notice.
 
+## 1.1.0 (30 December 2026)
+
+### Added
+
+- **Nobu in 3D,** in `mascot/nobu/`: views, seven poses, eight emotions, loops, dark versions, and the Blender and GLB files. [His guide](nobu.md) says where each one goes and how he moves.
+- [Logo family](logo-family.md): what every Nobody Builds logo shares, the one thing that changes, and its palette.
+
 ## 1.0.0 (30 December 2026)
 
 The first numbered version.
