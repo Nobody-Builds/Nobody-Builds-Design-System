@@ -9,17 +9,17 @@ The builder's vector artwork lives in `brand/source/`. Its colours provide the p
 `scripts/build-assets.py` makes the logo, icon and mascot files from the four SVG masters.
 
 The structure of this kit and site follows the
-[Space Works design system](https://github.com/SpaceWorks-HQ/SpaceWorks-Design): the same folders, token
+[Space Works design system](https://github.com/SpaceWorks-Labs/SpaceWorks-Design-System): the same folders, token
 names and page layout, with the Nobody Builds identity in place of Space Works'.
 
 The light/dark switch in the site header uses the same animation as
-[Space Works Events](https://github.com/SpaceWorks-HQ/SpaceWorks-Events): the new theme grows out of the
+[Space Works Events](https://github.com/SpaceWorks-Labs/SpaceWorks-Events): the new theme grows out of the
 toggle as a soft-edged circle, falls back to a colour cross-fade, and switches instantly with reduced motion.
 
 ## Nobody Builds UX
 
-[Nobody Builds UX](/ux/introduction/) has no patterns or screenshots yet. Its pages are placeholders until
-there's a product to design for.
+[Nobody Builds UX](/ux/introduction/) and the product rules are adapted from the Space Works design system and
+made smaller. There are no screenshots of real screens yet.
 
 ## Fonts
 
@@ -31,6 +31,6 @@ there's a product to design for.
 
 ## Licence
 
-The Nobody-Builds-Design repository, including this site, is licensed under the
-[GNU Affero General Public License v3.0 or later](https://github.com/Nobody-Builds/Nobody-Builds-Design/blob/main/LICENSE).
+The Nobody-Builds-Design-System repository, including this site, is licensed under the
+[GNU Affero General Public License v3.0 or later](https://github.com/Nobody-Builds/Nobody-Builds-Design-System/blob/main/LICENSE).
 The fonts keep their own licences.

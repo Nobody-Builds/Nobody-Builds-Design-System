@@ -1,7 +1,7 @@
 {
   "name": "nobodybuilds-design-site",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "The Nobody Builds design system site: brand, logo, mascot, colour, type, tokens and UI specs.",
   "license": "AGPL-3.0-or-later",
@@ -15,11 +15,15 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.4",
     "@astrojs/starlight": "0.42.4",
-    "astro": "7.3.5",
-    "sharp": "0.34.4",
+    "astro": "7.4.13",
+    "sharp": "0.35.6",
     "starlight-links-validator": "0.26.0"
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "domutils": "4.1.2",
+    "css-what": "8.1.0"
   }
 }

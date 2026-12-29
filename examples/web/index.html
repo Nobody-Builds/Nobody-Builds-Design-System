@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Builds component examples</title>
+<link rel="icon" href="../../icons/favicon.svg">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="components.css">
+<script>
+  // Before the first paint, so the page never flashes.
+  const saved = () => { let t; try { t = localStorage.getItem('nb-example-theme'); } catch {} return ['dark', 'system'].includes(t) ? t : 'light'; };
+  const os = matchMedia('(prefers-color-scheme: dark)');
+  const paint = (t) => document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'system' && os.matches));
+  paint(saved());
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="side" aria-label="Examples">
+    <img class="on-light" src="../../logo/lockup-horizontal.svg" alt="Nobody Builds"><img class="on-dark" src="../../logo/lockup-horizontal-reversed.svg" alt="Nobody Builds">
+    <a href="#main" aria-current="page">Today</a><a href="#actions">Actions</a><a href="#forms">Forms</a><a href="#status">Status</a><a href="#layers">Layers</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <header class="head">
+      <div><h1>Component examples</h1><p class="help">Made-up content. Each part follows docs/components.md.</p></div>
+      <fieldset class="seg" id="theme"><legend class="skip">Theme</legend>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        <label><input type="radio" name="theme" value="system"><span>System</span></label>
+      </fieldset>
+    </header>
+
+    <section aria-labelledby="t1"><h2 id="t1">What needs you</h2>
+      <div class="two">
+        <article class="card"><div class="head"><h3>Send this update?</h3><span class="pill warn">Needs your yes</span></div>
+          <p class="preview">The garden shed has a roof. Photos inside.</p>
+          <dl><dt>Where</dt><dd>Project newsletter, 12 people</dd><dt>When</dt><dd>Today, 18:00</dd><dt>Cost</dt><dd>Free</dd><dt>Why</dt><dd>You asked for an update after each step</dd></dl>
+          <p class="help">It can't be taken back after it is sent.</p>
+          <div class="bar"><button class="btn main" type="button">Approve and send</button><button class="btn" type="button">Change</button><button class="btn" type="button">Refuse</button></div>
+        </article>
+        <article class="card"><div class="head"><h3>Exporting the plan</h3><span class="pill info">Working</span></div>
+          <label for="p">40%, about 2 minutes left</label><progress id="p" max="100" value="40">40%</progress>
+          <p class="help">You can leave this page. It keeps going.</p>
+          <div class="bar"><button class="btn" type="button">Stop</button></div>
+          <div class="row" role="status"><span class="loader" aria-hidden="true"></span>Loading projects…</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="actions" aria-labelledby="t2"><h2 id="t2">Actions</h2>
+      <div class="card"><div class="bar"><button class="btn main" type="button">Create project</button><button class="btn" type="button">Import</button><button class="btn icon" type="button" aria-label="More actions" title="More actions">⋯</button><button class="btn main" type="button" disabled>Publish</button><a href="#forms">Read the guide</a></div>
+        <p class="help">Publish needs a title first.</p></div>
+    </section>
+
+    <section id="forms" aria-labelledby="t3"><h2 id="t3">Forms and settings</h2>
+      <div class="two">
+        <form class="card" onsubmit="return false">
+          <div class="field"><label for="n">Project name</label><input id="n" value="Garden shed"></div>
+          <div class="field"><label for="d">Finish date</label><span class="help" id="dh">Day, month, year</span><input id="d" value="31 February" aria-invalid="true" aria-describedby="dh de"><span class="error" id="de">February has no 31st. Choose another day.</span></div>
+          <div class="field"><label for="s">Room</label><select id="s"><option>Garden</option><option>Kitchen</option></select></div>
+          <label class="check"><input type="checkbox"> Include photos</label>
+        </form>
+        <div class="card"><h3>Settings</h3>
+          <div class="setting"><div><label for="q"><strong>Quiet hours</strong></label><p class="help" id="qh">Nothing is sent at night. On unless you change it.</p></div><input class="switch" id="q" type="checkbox" role="switch" aria-describedby="qh" checked></div>
+          <div class="setting"><div><label for="w"><strong>Weekly summary</strong></label><p class="help" id="wh">Every Monday morning.</p></div><input class="switch" id="w" type="checkbox" role="switch" aria-describedby="wh"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="t4"><h2 id="t4">Status and data</h2>
+      <div class="row"><span class="pill ok">Finished</span><span class="pill warn">Late, 2 days</span><span class="pill info">Planned</span><span class="pill bad">Failed</span></div>
+      <div class="callout warn" role="note"><strong>One file is missing</strong><span>The plan still opens. Add "roof.pdf" to export it.</span></div>
+      <div class="card scroll" tabindex="0" role="region" aria-label="Projects"><table><thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" class="num">Files</th></tr></thead>
+        <tbody><tr><td><a href="#status">Garden shed</a></td><td><span class="pill ok">Finished</span></td><td class="num">12</td></tr><tr><td><a href="#status">Bookshelf</a></td><td><span class="pill info">Planned</span></td><td class="num">3</td></tr></tbody></table></div>
+      <div class="two">
+        <div class="card"><h3>Hours by month</h3><div class="chart" role="img" aria-label="Example hours: August 9, September 14, October 11, November 18, December 6"><div style="height:50%;background:rgb(var(--chart-1))"></div><div style="height:78%;background:rgb(var(--chart-2))"></div><div style="height:61%;background:rgb(var(--chart-3))"></div><div style="height:100%;background:rgb(var(--chart-4))"></div><div style="height:33%;background:rgb(var(--chart-5))"></div></div><p class="help">Aug 9, Sep 14, Oct 11, Nov 18, Dec 6. Example numbers.</p></div>
+        <div class="card empty"><img class="on-light" src="../../mascot/builder.png" alt=""><img class="on-dark" src="../../mascot/dark/builder.png" alt=""><h3>Nothing built yet</h3><p>Lay the first brick.</p><button class="btn main" type="button">Create project</button></div>
+      </div>
+    </section>
+
+    <section id="layers" aria-labelledby="t5"><h2 id="t5">Layers</h2>
+      <p class="card" id="shed" role="status" tabindex="-1">Garden shed: 12 files.</p>
+      <div class="bar"><button class="btn" type="button" id="ask">Delete project…</button><button class="btn" type="button" id="archive">Archive project</button></div>
+    </section>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dt" aria-describedby="dd"><form method="dialog"><h2 id="dt">Delete "Garden shed"?</h2><p id="dd">This deletes its 12 files. It can't be undone.</p><div class="bar"><button class="btn" value="keep" autofocus>Keep it</button><button class="btn danger" value="delete">Delete project</button></div></form></dialog>
+<div role="status" aria-live="polite"><div class="toast" id="toast" hidden><span>Archived "Garden shed".</span><button class="btn" type="button" id="undo">Undo</button></div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  for (const r of document.querySelectorAll('[name=theme]')) {
+    r.checked = r.value === saved();
+    r.onchange = () => { try { localStorage.setItem('nb-example-theme', r.value); } catch {} paint(r.value); };
+  }
+  os.addEventListener('change', () => paint(document.querySelector('[name=theme]:checked').value));
+  // One example project, so each button has a result you can see.
+  const show = (state) => {
+    $('shed').textContent = { here: 'Garden shed: 12 files.', archived: 'Garden shed is archived.', deleted: 'Garden shed is deleted. Reload to start again.' }[state];
+    $('archive').disabled = state !== 'here';
+    $('ask').disabled = state === 'deleted';
+  };
+  $('ask').onclick = () => { $('dlg').returnValue = 'keep'; $('dlg').showModal(); };
+  $('dlg').onclose = () => { if ($('dlg').returnValue !== 'delete') return; hide(); show('deleted'); $('shed').focus(); };
+  // The toast stays 10 seconds, and waits while it is pointed at or holds the focus.
+  let timer;
+  const toast = $('toast');
+  const held = () => toast.matches(':hover') || toast.contains(document.activeElement);
+  const hide = () => { clearTimeout(timer); toast.hidden = true; };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => (held() ? later() : hide()), 10000); };
+  $('archive').onclick = () => { show('archived'); toast.hidden = false; later(); $('ask').focus(); };
+  $('undo').onclick = () => { hide(); show('here'); $('archive').focus(); };
+  for (const e of ['mouseleave', 'focusout']) toast.addEventListener(e, () => { if (!toast.hidden) later(); });
+</script>
+</body>
+</html>

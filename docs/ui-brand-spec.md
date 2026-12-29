@@ -23,7 +23,7 @@ every ratio.
 | D3 | `brand` defaults to the accent and may be overridden per project. **`emphasis` = Hard Hat**, Nobody Builds' own, never overridden: one bold moment per layout. | Same contract as the Space Works kit. Yellow is louder as one moment than as every button. |
 | D4 | Sky fills large areas. Butter is a small highlight. | Both take Night Shift text above 13:1. |
 | D5 | `warn` = **Brick**. `success` is a soft green and `danger` a red, outside the seven. | The drawing has no green or red; status needs them. |
-| D6 | Token names are identical to the Space Works kit (53 per theme). | A project can switch kits without code changes. |
+| D6 | Colour token names are identical to the Space Works kit (54 per theme). | A project can switch kits without code changes. |
 
 Paper `#F5F7FB` is the light canvas with white cards. The dark canvas is the logo's Night Shift `#0D172E`.
 The sidebar uses the drawing's outline `#091022`, with raised surfaces stepped toward blue-grey.
@@ -108,7 +108,7 @@ Light and dark, with the contrast that matters for each. `on-*` is measured agai
 
 ## C. Status pills
 
-Every status is a word (or an icon with a label) on a soft fill, never colour alone.
+Every status is a word, with an optional icon, on a soft fill. Danger is the exception: it uses the solid pair, so a failure stands out.
 
 | Status | Fill | Text |
 |---|---|---|
@@ -140,15 +140,15 @@ artwork.
 | Cards and windows | 16 px radius |
 | Tags and pills | Fully round |
 | Hairlines | `line`, or Night Shift at 18 % on brand fills |
-| Shadows | None |
-| Motion | Short and functional; respect `prefers-reduced-motion` |
+| Shadows | None. Floating layers use an `outline` border |
+| Motion | See [Motion](motion.md) |
 
 ## F. Logo in product
 
 - **Header:** `logo/lockup-horizontal` on light, `lockup-horizontal-reversed` on dark.
 - **Favicon and app icon:** the tuned `icon-small.svg` master at 16–64 px, the rounded navy app tile for
   launchers and the full-bleed navy square for the larger PNG icons.
-- **Empty states and errors:** use the builder's original outline on Paper. On Night Shift use
+- **Empty states:** use the builder's original outline on Paper. On Night Shift use
   `mascot/dark/`, which adds a thin Paper edge behind that outline.
 - Use SVG for larger artwork or render a PNG at the final size.
 
@@ -159,5 +159,4 @@ carry meaning on Paper. Pair unfamiliar icons with labels.
 
 ## J. Open decisions
 
-- What Nobody Builds makes, and for whom (copy on the introduction page and README).
-- The builder's name.
+Listed in [Decisions](decisions.md#still-open).

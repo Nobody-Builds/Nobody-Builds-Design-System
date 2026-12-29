@@ -5,11 +5,11 @@ import starlightLinksValidator from 'starlight-links-validator';
 import { satteri } from '@astrojs/markdown-satteri';
 import { baseLinksPlugin } from './src/plugins/base-links.mjs';
 
-// GitHub Pages serves the site at https://nobody-builds.github.io/Nobody-Builds-Design/. Set
+// GitHub Pages serves the site at https://nobody-builds.github.io/Nobody-Builds-Design-System/. Set
 // DESIGN_SITE_URL to override the origin used for the sitemap and canonical links.
 const site = process.env.DESIGN_SITE_URL || 'https://nobody-builds.github.io';
-const base = '/Nobody-Builds-Design';
-const repo = 'https://github.com/Nobody-Builds/Nobody-Builds-Design';
+const base = '/Nobody-Builds-Design-System';
+const repo = 'https://github.com/Nobody-Builds/Nobody-Builds-Design-System';
 
 export default defineConfig({
   site,
@@ -46,7 +46,7 @@ export default defineConfig({
           frames: { shadowColor: 'transparent' },
         },
       },
-      plugins: [starlightLinksValidator()],
+      plugins: [starlightLinksValidator({ exclude: ['/Nobody-Builds-Design-System/kit/**'] })],
       sidebar: [
         {
           label: 'Brand',
@@ -62,8 +62,8 @@ export default defineConfig({
           ],
         },
         { label: 'Tokens', items: ['tokens/using-the-kit', 'tokens/reference'] },
-        { label: 'UX', items: ['ux/introduction', 'ux/patterns', 'ux/gallery', 'ux/inspiration'] },
-        { label: 'Specs', items: [{ autogenerate: { directory: 'specs' } }] },
+        { label: 'UX', items: ['ux/introduction', 'ux/gallery', 'ux/inspiration'] },
+        { label: 'Rules and guides', items: [{ autogenerate: { directory: 'specs' } }] },
         { label: 'About', items: ['about/credits'] },
       ],
     }),

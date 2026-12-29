@@ -125,7 +125,22 @@
   --color-sidebar: 208 225 247;
   --color-sidebar-hover: 224 235 250;
   --color-sidebar-active: 42 98 171;
+  --color-scrim: 13 23 46;
   --shadow-color: 13 23 46;
+
+  --chart-1: 42 98 171;
+  --chart-2: 251 128 76;
+  --chart-3: 254 203 56;
+  --chart-4: 208 225 247;
+  --chart-5: 253 220 183;
+  --chart-edge: 13 23 46;
+
+  --nb-dur-fast: 120ms;
+  --nb-dur-base: 180ms;
+  --nb-dur-slow: 240ms;
+  --nb-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --nb-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --nb-ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 :root.dark {
@@ -182,5 +197,11 @@
   --color-sidebar: 9 16 34;
   --color-sidebar-hover: 34 52 83;
   --color-sidebar-active: 59 139 229;
+  --color-scrim: 0 0 0;
   --shadow-color: 13 23 46;
+  --chart-edge: 245 247 251;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --nb-dur-fast: 0ms; --nb-dur-base: 0ms; --nb-dur-slow: 0ms; }
 }

@@ -8,7 +8,7 @@ const dark = tokens.dark as Record<string, string>;
 // Group by family: "accent-hover" belongs with "accent", "on-accent" too.
 const family = (name: string) => {
   const base = name.replace(/^on-/, '').split('-')[0];
-  return ['bg', 'surface', 'panel', 'hover', 'line', 'outline', 'ink', 'muted', 'focus'].includes(base)
+  return ['bg', 'surface', 'panel', 'hover', 'line', 'outline', 'ink', 'muted', 'focus', 'scrim'].includes(base)
     ? 'Surfaces and text'
     : base[0].toUpperCase() + base.slice(1);
 };

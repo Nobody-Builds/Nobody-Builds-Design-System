@@ -196,6 +196,11 @@ site-search > button[data-open-modal] kbd {
 .sl-markdown-content :is(th, td) {
   border-bottom: 1px solid var(--sl-color-hairline);
   padding-block: 0.8rem;
+  overflow-wrap: break-word; /* columns never split a word */
+}
+
+.sl-markdown-content td code {
+  overflow-wrap: anywhere;
 }
 
 .sl-markdown-content th {

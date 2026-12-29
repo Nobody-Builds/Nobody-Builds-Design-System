@@ -50,7 +50,7 @@ LIGHT = {
     "danger": "#B91C1C", "danger-hover": "#991B1B", "danger-active": "#851E1D", "on-danger": PAPER,
     "danger-line": "#FCA5A5",
     "sidebar": SKY, "sidebar-hover": "#E0EBFA", "sidebar-active": BLUEPRINT,
-    "shadow-color": NIGHT_SHIFT,
+    "scrim": NIGHT_SHIFT, "shadow-color": NIGHT_SHIFT,
 }
 DARK = {
     "bg": NIGHT_SHIFT, "surface": "#15213A", "panel": "#1A2945", "hover": "#223453", "line": "#374968",
@@ -65,7 +65,16 @@ DARK = {
     "danger": "#FCA5A5", "danger-hover": "#FDB9B6", "danger-active": "#FDC9C3", "on-danger": NIGHT_SHIFT,
     "danger-line": "#7C6261",
     "sidebar": "#091022", "sidebar-hover": "#223453", "sidebar-active": "#3B8BE5",
-    "shadow-color": NIGHT_SHIFT,
+    "scrim": "#000000", "shadow-color": NIGHT_SHIFT,
+}
+# Chart series are the same in both themes. The edge carries the 3:1 contrast.
+CHART = {"1": BLUEPRINT, "2": BRICK, "3": HARD_HAT, "4": SKY, "5": BRAND["butter"]}
+CHART_EDGE = {"light": NIGHT_SHIFT, "dark": PAPER}
+MOTION = {
+    "dur-fast": "120ms", "dur-base": "180ms", "dur-slow": "240ms",
+    "ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "ease-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
 }
 
 
@@ -100,6 +109,11 @@ for theme, t in (("light", LIGHT), ("dark", DARK)):
         report.append(f"{theme:5} {fg:>15} on {bg:<15} {r:5.2f}:1")
         if r < need:
             failures.append(f"{theme}: {fg} {t[fg]} on {bg} {t[bg]} = {r:.2f}:1 (needs {need}:1)")
+    for bg in ("bg", "panel"):
+        r = ratio(CHART_EDGE[theme], t[bg])
+        report.append(f"{theme:5} {'chart-edge':>15} on {bg:<15} {r:5.2f}:1")
+        if r < 3:
+            failures.append(f"{theme}: chart-edge on {bg} = {r:.2f}:1 (needs 3:1)")
 if "-v" in sys.argv:
     print("\n".join(report))
 if failures:
@@ -125,15 +139,26 @@ def block(t):
 fonts = ('  --font-display: "Gilroy", sans-serif;\n  --font-sans: "Gilroy", sans-serif;\n'
          '  --font-accent: "Unbounded", "Gilroy", sans-serif;\n')
 brand = "\n".join(f"  --brand-{k}: {v};" for k, v in BRAND.items())
-css_path.write_text(f"{header}:root {{\n{fonts}{brand}\n\n{block(LIGHT)}\n}}\n\n:root.dark {{\n{block(DARK)}\n}}\n",
-                    encoding="utf-8")
+chart = "\n".join(f"  --chart-{k}: {triplet(v)};" for k, v in CHART.items())
+motion = "\n".join(f"  --nb-{k}: {v};" for k, v in MOTION.items())
+still = " ".join(f"--nb-{k}: 0ms;" for k in MOTION if k.startswith("dur"))
+css = (
+    f"{header}:root {{\n{fonts}{brand}\n\n{block(LIGHT)}\n\n{chart}\n  --chart-edge: {triplet(CHART_EDGE['light'])};"
+    f"\n\n{motion}\n}}\n\n:root.dark {{\n{block(DARK)}\n  --chart-edge: {triplet(CHART_EDGE['dark'])};\n}}\n\n"
+    f"@media (prefers-reduced-motion: reduce) {{\n  :root {{ {still} }}\n}}\n")
 
 
 def without_shadow(t):  # the JSON carries colours only, like the Space Works kit
     return {k: v for k, v in t.items() if k != "shadow-color"}
 
 
-(ROOT / "tokens" / "tokens.json").write_text(
-    json.dumps({"brand": BRAND, "fonts": FONTS, "light": without_shadow(LIGHT), "dark": without_shadow(DARK)}, indent=2,
-               ensure_ascii=False) + "\n", encoding="utf-8")
+json_path = ROOT / "tokens" / "tokens.json"
+data = json.dumps({"brand": BRAND, "fonts": FONTS, "light": without_shadow(LIGHT), "dark": without_shadow(DARK),
+                "chart": CHART | {"edge": CHART_EDGE}, "motion": MOTION}, indent=2, ensure_ascii=False) + "\n"
+if "--check" in sys.argv:
+    if css_path.read_text(encoding="utf-8") != css or json_path.read_text(encoding="utf-8") != data:
+        sys.exit("tokens/ is out of date: run python3 scripts/build-tokens.py")
+    sys.exit()
+css_path.write_text(css, encoding="utf-8")
+json_path.write_text(data, encoding="utf-8")
 print(f"build-tokens: {len(report)} contrast pairs pass; tokens.css and tokens.json written")
